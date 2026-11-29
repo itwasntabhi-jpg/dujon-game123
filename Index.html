@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<title>DUJON — একসাথে ভালো থাকা</title>
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Noto+Sans+Bengali:wght@300;400;500;600;700&display=swap");
+:root{--bg:#171a2b;--panel:#25253a;--panel2:#302e45;--ink:#fff4e8;--muted:#d0bfd0;--mint:#f2b77d;--pink:#e69b9d;--gold:#ffd29a;--line:#66566a;--teal:#547078}
+*{box-sizing:border-box}
+html{min-height:100%;background:var(--bg);scroll-behavior:smooth}
+body{margin:0;min-height:100%;width:100%;overflow-x:hidden;overflow-y:auto;background:radial-gradient(ellipse at 50% -10%,#55506d 0,#25263b 44%,#171a2b 100%);color:var(--ink);font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;font-weight:400;overscroll-behavior-y:contain}
+button{font:inherit;cursor:pointer}
+#app{width:min(1160px,100%);min-height:100svh;margin:0 auto;display:flex;flex-direction:column;padding:clamp(12px,2.2vw,26px);gap:16px;overflow:visible}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:none;padding:4px 2px}
+.brand{display:flex;align-items:center;gap:12px;font-size:clamp(19px,2.2vw,25px);font-weight:700;letter-spacing:.2px}
+.logo{width:50px;height:50px;border-radius:17px;display:grid;place-items:center;background:linear-gradient(140deg,#f5a9a6,#ffd49c);color:#392b3a;font-size:29px;box-shadow:0 5px 22px #0004}
+.brand small{display:block;color:var(--muted);font-weight:400;font-size:14px;letter-spacing:0}
+.header-right{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.pill{border:1px solid #8d7180;border-radius:999px;padding:8px 14px;color:#f0d7cf;font-size:14px;font-weight:400;white-space:nowrap;background:#29273a99}
+main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(360px,.98fr);align-items:stretch;gap:18px}
+.scene{position:relative;isolation:isolate;min-height:610px;border:1px solid #987b82;border-radius:25px;overflow:hidden;background:linear-gradient(180deg,#333c5a 0%,#51506a 38%,#b8796c 58%,#273348 100%);display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(18px,3vw,30px);box-shadow:0 18px 50px #080b1b66}
+.scene:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:repeating-linear-gradient(105deg,transparent 0 34px,#d8d8ed20 35px 37px,transparent 38px 62px),linear-gradient(180deg,#151c3440 0%,transparent 42%,#141a2b88 100%);opacity:.9}
+.scene:after{content:"";position:absolute;z-index:0;left:0;right:0;bottom:0;height:27%;background:linear-gradient(180deg,#29354b,#172337);border-top:3px solid #e4b78c;box-shadow:inset 0 12px 30px #f6c68b22}
+.skyline{position:absolute;z-index:1;inset:27% 0 26%;opacity:1;pointer-events:none}
+.building{position:absolute;bottom:0;background:linear-gradient(135deg,#766078,#41415c);border:2px solid #d09b9a88;border-bottom:0;border-radius:8px 8px 0 0;box-shadow:inset 0 0 0 5px #f2c18b18}
+.building:after{content:"";position:absolute;inset:13px 10px;background:repeating-linear-gradient(90deg,transparent 0 17px,#ffd79a99 18px 22px),repeating-linear-gradient(0deg,transparent 0 23px,#ffd79a88 24px 28px);opacity:.8}
+.b1{left:0;width:24%;height:56%}.b2{left:25%;width:22%;height:83%;background:linear-gradient(120deg,#a66e68,#5a4d69)}.b3{right:0;width:25%;height:65%;background:linear-gradient(130deg,#b37b70,#5d536d)}.b4{right:27%;width:17%;height:43%;background:#665b70}
+.moon{position:absolute;right:16%;top:5%;width:64px;height:64px;border-radius:50%;background:#ffdba0;box-shadow:0 0 55px #ffc77b99}
+.street{position:absolute;z-index:2;left:0;right:0;bottom:0;height:27%;background:linear-gradient(180deg,#41455a,#1e293c)}
+.street:after{content:"";position:absolute;left:0;right:0;top:45%;height:4px;background:repeating-linear-gradient(90deg,#f6d9a8 0 44px,transparent 45px 78px);opacity:.75}
+.people{position:absolute;z-index:3;bottom:17%;left:68%;transform:translateX(-50%);display:flex;align-items:flex-end;gap:14px;animation:peopleArrive 1.2s ease-out both}
+.person{width:54px;height:130px;position:relative;filter:drop-shadow(0 8px 7px #080e18aa)}
+.person .head{position:absolute;top:0;left:15px;width:27px;height:30px;border-radius:48% 48% 45% 45%;background:#c88f70;animation:headBob 3s ease-in-out infinite}
+.person .hair{position:absolute;top:-3px;left:12px;width:32px;height:17px;border-radius:50% 50% 20% 20%;background:#211e29;z-index:2}
+.person .body{position:absolute;top:29px;left:6px;width:44px;height:59px;border-radius:14px 14px 7px 7px;background:#82a5b4;animation:bodyBob 2.8s ease-in-out infinite}
+.person.partner .body{background:#d78d91}
+.person .leg{position:absolute;top:84px;left:13px;width:13px;height:43px;border-radius:8px;background:#273349}.person .leg.two{left:30px}
+.billboard{position:absolute;z-index:2;left:50%;top:7%;transform:translateX(-50%);width:min(68%,390px);height:34%;min-height:175px;border:9px solid #e9b6a0;border-radius:5px;background:linear-gradient(135deg,#f5c28d,#d88979 58%,#a95d68);box-shadow:0 0 0 3px #ffe2b3,0 0 36px #ffbd80aa;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.billboard:before{content:"";position:absolute;inset:10px;border:2px solid #fff0cb;background:radial-gradient(circle at 50% 20%,#ffe3a3aa,transparent 35%),linear-gradient(135deg,#f4c88c,#d87976 60%,#8f5265)}
+.billboard-art{position:relative;z-index:1;width:100%;height:100%;display:flex;align-items:flex-end;justify-content:center;gap:10px;padding:15px 12px 0}
+.billboard-art span{display:block;position:relative;width:25%;height:60%;border-radius:48% 48% 8px 8px;background:linear-gradient(180deg,#f4d0a3 0 24%,#55718a 25% 100%);box-shadow:0 0 12px #5c344a55}
+.billboard-art span:before{content:"";position:absolute;top:-28px;left:50%;transform:translateX(-50%);width:38px;height:40px;border-radius:50%;background:#bd8068;box-shadow:0 -8px 0 -2px #292331}
+.billboard-art span:nth-child(2){height:74%;background:linear-gradient(180deg,#f0c89b 0 24%,#b66e70 25% 100%)}
+.billboard-art span:nth-child(3){height:66%;background:linear-gradient(180deg,#e9c69c 0 24%,#39475f 25% 100%)}
+.scene-copy{position:relative;z-index:4;max-width:100%;width:100%;padding:18px 18px 15px;border-radius:18px;background:linear-gradient(125deg,rgba(31,29,46,.94),rgba(47,36,52,.91));border:1px solid #e6b98eaa;box-shadow:0 12px 34px #080a18aa;backdrop-filter:blur(8px)}
+.kicker{color:var(--gold);font-size:17px;font-weight:600;letter-spacing:.3px;margin-bottom:8px}
+.scene h1{font-size:clamp(30px,3.6vw,46px);font-weight:600;line-height:1.2;margin:0 0 10px;max-width:650px;color:#fff3e6}
+.scene p{color:#f4e5dc;line-height:1.55;font-size:clamp(17px,1.55vw,20px);font-weight:400;margin:0;max-width:680px;white-space:pre-line}
+.story-slider{overflow:hidden;touch-action:pan-y;}
+.story-track{display:flex;width:300%;transition:transform .38s cubic-bezier(.2,.75,.25,1);will-change:transform}
+.story-slide{width:33.3333%;flex:0 0 33.3333%;min-width:0;min-height:220px;display:flex;flex-direction:column;justify-content:center}
+.story-slide h1{margin:0 0 9px}
+.story-slide p{max-width:680px}
+.story-dots{display:flex;gap:10px;margin-top:14px;align-items:center}
+.slide-hint{font-size:13px;color:#d8c6c8;margin-top:8px}
+.couple-art{display:flex;justify-content:center;align-items:center;gap:clamp(24px,8vw,70px);padding:8px 0 2px}
+.cartoon-person{width:92px;height:130px;position:relative;display:flex;justify-content:center;align-items:flex-end;filter:drop-shadow(0 8px 8px #100d1b55)}
+.cartoon-person .face{position:absolute;top:8px;width:58px;height:62px;border-radius:48% 48% 45% 45%;background:#d9a17e;border:3px solid #f4d2ad;z-index:2}
+.cartoon-person .face:before{content:"";position:absolute;top:-8px;left:-3px;width:61px;height:28px;border-radius:50% 50% 22% 20%;background:#292331}
+.cartoon-person.girl .face:before{height:39px;border-radius:50% 50% 25% 25%;box-shadow:-9px 17px 0 -2px #292331,9px 17px 0 -2px #292331}
+.cartoon-person .eyes{position:absolute;top:31px;left:16px;width:5px;height:5px;border-radius:50%;background:#392b36;box-shadow:21px 0 #392b36}
+.cartoon-person .smile{position:absolute;top:43px;left:23px;width:13px;height:7px;border-bottom:2px solid #8d4d50;border-radius:50%}
+.cartoon-person .shirt{position:absolute;bottom:0;width:76px;height:62px;border-radius:24px 24px 10px 10px;background:#7393a8;border:2px solid #d9b18f}
+.cartoon-person.girl .shirt{background:#c77f8a}
+.person-caption{position:absolute;bottom:-23px;width:100%;text-align:center;font-size:14px;color:#ffe4c4}
+.profile-row{display:flex;gap:10px;margin-top:10px}
+.profile-mini{flex:1;min-width:0;padding:10px;border:1px solid #d9a77f88;border-radius:13px;background:#ffffff12}
+.profile-mini b{display:block;color:#ffd29a;font-size:16px;margin-bottom:3px}
+.profile-mini span{font-size:14px;line-height:1.4;color:#f4e5dc}
+.feedback{position:fixed;top:calc(env(safe-area-inset-top,0px) + 16px);left:50%;transform:translateX(-50%);width:min(92vw,620px);max-height:65vh;overflow:auto;z-index:60;box-shadow:0 18px 55px #070914bb;backdrop-filter:blur(14px);}
+.feedback.show{display:block;animation:popIn .22s ease-out}
+.feedback-close{display:block;margin:12px 0 0 auto;border:0;border-radius:10px;padding:8px 15px;background:#ffd09a;color:#392b36;font-weight:600}
+@keyframes popIn{from{opacity:0;transform:translate(-50%,-12px)}to{opacity:1;transform:translate(-50%,0)}}
+.story-dots button{appearance:none;border:0;padding:0;width:12px;height:12px;border-radius:20px;background:#9e9aaa;cursor:pointer;transition:width .2s,background .2s}
+.story-dots button.on{width:34px;background:#ffd09a}.story-dots button:focus-visible{outline:2px solid white;outline-offset:3px}
+.panel{min-height:610px;background:linear-gradient(155deg,#302d43,#22283c 75%);border:1px solid #78647a;border-radius:25px;padding:clamp(17px,2.2vw,25px);display:flex;flex-direction:column;gap:15px;overflow:visible;box-shadow:0 18px 50px #080b1b55}
+.tip{position:relative;z-index:8;background:linear-gradient(110deg,#57434b,#344e55);border:1px solid #d7a77f;border-radius:13px;padding:8px 11px;color:#fff1e6;font-size:15px;font-weight:400;line-height:1.38;flex:none;box-shadow:0 5px 14px #10152644;max-height:120px;overflow:hidden;opacity:1;transition:opacity .25s,max-height .3s,padding .3s,margin .3s;border-bottom-width:1px}
+.tip b{color:#ffd09a}.tip.is-hidden{opacity:0;max-height:0;padding-top:0;padding-bottom:0;margin-top:-13px;margin-bottom:-13px;border-width:0;pointer-events:none}.question{scroll-margin-top:18px}
+.progress-row{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:16px;font-weight:400;flex:none}
+.track{height:9px;background:#4a465c;border-radius:9px;overflow:hidden;flex:none}.fill{height:100%;width:0;background:linear-gradient(90deg,#e99c83,#ffd09a);transition:width .35s}
+.scorebox{display:flex;align-items:center;justify-content:space-between;gap:10px;flex:none}
+.score-label{font-size:17px;color:var(--muted);font-weight:400}.score{font-size:34px;font-weight:700;color:#ffd09a;font-variant-numeric:tabular-nums}.score small{font-size:13px;color:var(--muted);font-weight:600}
+.question{font-size:clamp(23px,2.2vw,29px);font-weight:600;line-height:1.4;margin:4px 0 0;flex:none;color:#fff3e8}
+.subquestion{color:var(--muted);font-size:17px;font-weight:400;line-height:1.5;margin-top:-8px;flex:none}
+.options{display:grid;gap:11px;overflow:visible;min-height:0;padding:2px 2px 5px}
+.option{width:100%;text-align:left;border:1px solid #62576c;border-radius:16px;padding:15px 16px;background:linear-gradient(115deg,#37334b,#30394b);color:var(--ink);display:flex;gap:12px;align-items:flex-start;transition:.15s;line-height:1.5;font-size:17px;font-weight:400;min-height:58px}
+.option:hover,.option:focus-visible{border-color:#f1bd8b;background:#454057;outline:none}
+.option .letter{flex:none;width:29px;height:29px;border-radius:10px;background:#685469;color:#ffcf9b;display:grid;place-items:center;font-size:13px;font-weight:700}
+.option:disabled{opacity:.72;cursor:default}
+.feedback{background:linear-gradient(120deg,#4b3c4d,#35434d);border:1px solid #bd8c83;border-radius:16px;padding:13px 15px;font-size:16px;font-weight:400;line-height:1.6;display:none;flex:none;color:#fff0e6}
+.feedback.show{display:block}.feedback strong{color:#ffd09a}
+.result-details{border:1px solid #8b7180;border-radius:14px;padding:12px 14px;background:#ffffff0b;line-height:1.55;color:#f5e8e1}.result-details h3{margin:0 0 8px;color:#ffd09a;font-size:18px}.result-details ul{margin:7px 0 0;padding-left:20px}.result-details li{margin:0 0 8px}.result-good{color:#bde3ca}.result-warn{color:#ffd09a}.result-low{color:#ffb4ad}
+.actions{display:flex;gap:9px;flex:none;position:sticky;bottom:8px;z-index:7;background:#25263beF;padding:7px;border-radius:15px}
+.primary,.secondary{border:0;border-radius:13px;padding:13px 17px;font-weight:600;font-size:17px}
+.primary{background:linear-gradient(100deg,#f2b77d,#ffd69e);color:#382b36;flex:1}.secondary{background:#51465b;color:#fff0e5}
+footer{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#b4a6b8;font-size:13px;font-weight:400;flex:none;padding:2px 4px 8px}
+.hidden{display:none!important}
+@keyframes peopleArrive{from{opacity:0;transform:translate(-50%,14px)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes headBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes bodyBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@media(max-width:850px){
+ #app{padding:12px;gap:13px}
+ main{display:flex;flex-direction:column;gap:13px;overflow:visible}
+ .scene{min-height:430px;height:auto;aspect-ratio:auto;padding:14px;display:flex;justify-content:flex-end}
+ .billboard{top:6%;height:36%;min-height:130px;width:68%}
+ .scene-copy{padding:17px 18px}
+ .scene h1{font-size:clamp(29px,6vw,38px)}
+ .scene p{font-size:clamp(16px,3.8vw,19px);line-height:1.5}
+ .panel{min-height:0;height:auto;padding:17px;gap:13px}
+ .tip{top:auto;font-size:15px}
+ .options{overflow:visible}
+ .feedback{font-size:15px}
+}
+@media(max-width:480px){
+ #app{padding:10px 10px max(18px,env(safe-area-inset-bottom));gap:11px}
+ header{align-items:center;gap:8px}.brand{font-size:18px;gap:9px}.brand small{font-size:12px}.logo{width:44px;height:44px;font-size:26px;border-radius:15px}
+ .header-right{gap:5px}.pill{font-size:12px;padding:7px 9px}
+ .scene{min-height:0;border-radius:20px;padding:12px;gap:0}
+ .billboard{width:72%;height:37%;min-height:122px;border-width:6px;top:6%}
+ .billboard-art span:before{width:29px;height:31px;top:-23px}
+ .moon{width:42px;height:42px;right:10%;top:5%}
+ .people{transform:translateX(-50%) scale(.72);transform-origin:bottom center;left:72%;bottom:14%}
+ .scene-copy{padding:14px 15px;border-radius:15px}
+ .kicker{font-size:15px;margin-bottom:5px}.scene h1{font-size:29px;margin-bottom:7px}.scene p{font-size:16px;line-height:1.48}
+ .story-dots{margin-top:12px;gap:9px}
+ .panel{border-radius:20px;padding:14px;gap:12px}
+ .tip{font-size:14px;line-height:1.35;padding:8px 10px}
+ .progress-row{font-size:14px}.track{height:8px}.score-label{font-size:14px}.score{font-size:30px}.score small{font-size:12px}
+ .question{font-size:23px;line-height:1.38}.subquestion{font-size:15px;line-height:1.45}
+ .options{gap:9px}.option{padding:13px 12px;font-size:16px;line-height:1.45;gap:10px;min-height:54px}.option .letter{width:27px;height:27px}
+ .feedback{font-size:15px;line-height:1.55;padding:11px 12px}
+ .primary,.secondary{font-size:16px;padding:12px 14px}
+ footer{font-size:11px;flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+
+/* DUJON online room */
+.mp-entry{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 2px}
+.mp-entry button,.mp-card button{border:1px solid var(--line);border-radius:14px;padding:10px 14px;background:#343249;color:var(--ink);font:inherit;font-weight:600}
+.mp-entry .mp-primary,.mp-card .mp-primary{background:linear-gradient(110deg,#f4b77e,#ffd49b);color:#352638;border:0}
+.mp-card{border:1px solid var(--line);border-radius:18px;padding:14px;background:linear-gradient(145deg,#302c43,#22283d);margin:0 0 12px;display:grid;gap:10px}
+.mp-card h3{margin:0;font-size:1.15rem}.mp-card p{margin:0;color:var(--muted)}.mp-row{display:flex;gap:8px;flex-wrap:wrap}.mp-card input{min-width:0;flex:1;border:1px solid var(--line);border-radius:12px;padding:12px;background:#191d30;color:var(--ink);font:inherit}.mp-code{font-size:1.5rem;font-weight:700;letter-spacing:3px;color:var(--gold)}.mp-status{font-size:.92rem;color:var(--muted)}.mp-timer{font-size:1.6rem;font-weight:700;color:var(--gold);text-align:center}.mp-hidden{display:none!important}.mp-lock{opacity:.65;pointer-events:none}.mp-choice-state{border:1px solid var(--line);padding:10px;border-radius:12px;color:var(--muted)}
+.mp-round-panel{border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:12px;background:rgba(255,255,255,.035)}.mp-round-panel h3{font-size:1.08rem;line-height:1.5;margin:5px 0}.mp-round-panel .mp-q-sub{color:var(--muted);font-size:.9rem;margin:5px 0 12px}.mp-round-options{display:grid;gap:9px;margin-top:12px}.mp-round-option{width:100%;text-align:left;display:flex;gap:10px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:12px;background:#191d30;color:var(--ink);font:inherit;line-height:1.45}.mp-round-option:disabled{opacity:.55}.mp-round-option .letter{font-weight:800;color:var(--gold);min-width:22px}
+
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+ <div class="brand"><div class="logo">♡</div><div>DUJON <small>একসাথে ভালো থাকার গল্প</small></div></div>
+ <div class="header-right"><button class="pill" id="mpNav" type="button">Multiplayer</button><button class="pill mp-hidden" id="singleNav" type="button">Single Player</button><div class="pill" id="chapterPill">গল্প · শুরু</div><div class="pill">বাংলা / বাংলা UI</div></div>
+</header>
+
+<section id="multiplayerPage" class="mp-hidden">
+<section class="mp-card" id="mpCard">
+ <h3>দুজন মিলে খেলো · Online Room</h3>
+ <p>দুইটি আলাদা মোবাইল থেকে একই গল্পে একসঙ্গে সিদ্ধান্ত নাও।</p>
+ <div class="mp-row"><button class="mp-primary" id="mpCreate">নতুন রুম তৈরি করো</button></div>
+ <div class="mp-row"><input id="mpJoinCode" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="৪ সংখ্যার Room Code" autocomplete="one-time-code"><button id="mpJoin">রুমে যোগ দাও</button></div>
+ <div id="mpRoomInfo" class="mp-status">Single Player খেলতে চাইলে নিচের আগের গেমটি আগের মতোই ব্যবহার করতে পারো।</div>
+ <div class="mp-row mp-hidden" id="mpHostControls"><button class="mp-primary" id="mpStart">দুজন প্রস্তুত — গেম শুরু</button><button id="mpLeave">রুম ছাড়ো</button></div>
+</section>
+<div class="mp-card mp-hidden" id="mpLiveCard">
+ <div class="mp-row" style="justify-content:space-between"><strong id="mpRoomLabel">ROOM</strong><span id="mpLiveScore" class="mp-code">৬৮ / ১০০</span></div>
+ <div class="mp-status" id="mpPlayers">দুইজনের অপেক্ষায়…</div>
+ <div class="mp-status" id="mpScoreBoard" style="display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between">
+  <span>Player 1: <strong id="mpP1Total">০</strong> পয়েন্ট</span>
+  <span>Player 2: <strong id="mpP2Total">০</strong> পয়েন্ট</span>
+  <span>এই রাউন্ড: <strong id="mpRoundDelta">—</strong></span>
+ </div>
+ <div class="mp-row"><button class="mp-primary mp-hidden" id="mpReady">আমি প্রস্তুত</button></div>
+ <div class="mp-timer" id="mpTimer">১৫</div>
+ <div class="mp-status" id="mpLiveStatus">দুজন একই সময়ে উত্তর দেবে।</div>
+ <div id="mpRoundPanel" class="mp-round-panel mp-hidden"><div class="mp-status" id="mpRoundKicker">পরিস্থিতি</div><h3 id="mpRoundQuestion"></h3><div class="mp-q-sub" id="mpRoundSub"></div><div class="mp-round-options" id="mpRoundOptions"></div><div id="mpRoundResult" class="mp-choice-state mp-hidden"></div></div>
+ <div class="mp-row"><button class="mp-primary mp-hidden" id="mpBeginQuestions">পরিস্থিতি শুরু করো</button><button class="mp-primary mp-hidden" id="mpNext">পরের পরিস্থিতি</button><button class="mp-hidden" id="mpRepairContinue">Repair Round শেষ · এগিয়ে যাও</button></div>
+</div>
+</section>
+
+<div id="singlePlayerPage">
+<main>
+ <section class="scene" aria-label="গল্পের দৃশ্য">
+  <div class="skyline"><div class="moon"></div><div class="building b1"></div><div class="building b2"></div><div class="building b3"></div><div class="building b4"></div></div>
+  <div class="street"></div>
+  <div class="billboard" aria-hidden="true"><div class="billboard-art"><span></span><span></span><span></span></div></div>
+  <div class="people"><div class="person"><div class="hair"></div><div class="head"></div><div class="body"></div><div class="leg"></div><div class="leg two"></div></div><div class="person partner"><div class="hair"></div><div class="head"></div><div class="body"></div><div class="leg"></div><div class="leg two"></div></div></div>
+  <div class="scene-copy"><div class="story-slider" id="storySlider"><div class="story-track" id="storyTrack">
+   <article class="story-slide"><div class="kicker" id="sceneKicker">ঢাকা · ২০২৬</div><h1 id="sceneTitle">দুইজন, দুই গল্প</h1><p id="sceneText">একটা সম্পর্ক শুধু ভালোবাসার কথা নয়—শোনা, বোঝা, সম্মান করা আর প্রতিদিনের ছোট ছোট যত্নের গল্প।</p></article>
+   <article class="story-slide"><h1>তাদের সঙ্গে পরিচিত হও</h1><div class="couple-art"><div class="cartoon-person boy"><div class="face"><i class="eyes"></i><i class="smile"></i></div><div class="shirt"></div><span class="person-caption" id="boyCaption">রাফি</span></div><div class="cartoon-person girl"><div class="face"><i class="eyes"></i><i class="smile"></i></div><div class="shirt"></div><span class="person-caption" id="girlCaption">নাবিলা</span></div></div></article>
+   <article class="story-slide"><h1>তাদের স্বভাব ও পছন্দ</h1><div class="profile-row"><div class="profile-mini"><b id="boyProfileName">রাফি</b><span id="boyProfile">বই, গান ও সাইকেল চালাতে ভালোবাসে।</span></div><div class="profile-mini"><b id="girlProfileName">নাবিলা</b><span id="girlProfile">ছবি আঁকা ও নতুন জায়গা ঘুরতে পছন্দ করে।</span></div></div></article>
+  </div></div><div class="story-dots" id="dots"><button class="on" type="button"></button><button type="button"></button><button type="button"></button></div><div class="slide-hint">আরও দেখতে ডানে বা বামে সোয়াইপ করো</div></div>
+ </section>
+ <section class="panel">
+  <div class="tip" id="tip"><b>ছোট্ট টিপস:</b> ভালো সম্পর্ক মানে সবসময় একমত হওয়া নয়; মন দিয়ে একে অপরকে বোঝার চেষ্টা করা।</div>
+  <div class="progress-row"><span id="stepLabel">গল্পের শুরু</span><span id="stepCount">০ / ৬</span></div>
+  <div class="track"><div class="fill" id="progress"></div></div>
+  <div class="scorebox"><div><div class="score-label">পার্টনারের ভালো থাকার পয়েন্ট</div><div class="score" id="score">৬৮ <small>/ ১০০</small></div></div><div class="pill" id="mood">🙂 মোটামুটি ভালো</div></div>
+  <h2 class="question" id="question">গল্প শুরু করতে প্রস্তুত?</h2>
+  <div class="subquestion" id="subquestion">প্রতিটি পরিস্থিতিতে এমন সিদ্ধান্ত নাও, যাতে দুজনের অনুভূতি ও প্রয়োজনকে গুরুত্ব দেওয়া হয়।</div>
+  <div class="options" id="options">
+   <button class="option" data-start><span class="letter">▶</span><span>গল্প শুরু করো</span></button>
+  </div>
+  <div class="feedback" id="feedback"></div>
+  <div class="actions"><button class="secondary hidden" id="backBtn">পেছনে</button><button class="primary hidden" id="nextBtn">পরের ঘটনা →</button></div>
+ </section>
+</main>
+<footer><span>DUJON · ছোট সিদ্ধান্ত, বড় বোঝাপড়া</span><span>সোয়াইপ সাপোর্ট · মোবাইল ও ডেস্কটপ</span></footer>
+</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const bn=n=>String(n).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]);
+function showAppPage(page){
+ const mp=page==="multi";
+ $("multiplayerPage").classList.toggle("mp-hidden",!mp);
+ $("singlePlayerPage").classList.toggle("mp-hidden",mp);
+ $("mpNav").classList.toggle("mp-hidden",mp);
+ $("singleNav").classList.toggle("mp-hidden",!mp);
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+$("mpNav").addEventListener("click",()=>showAppPage("multi"));
+$("singleNav").addEventListener("click",()=>showAppPage("single"));
+const boys=[
+ {name:"রাফি",bio:"বিশ্ববিদ্যালয়ের শিক্ষার্থী। বই, পুরোনো গান আর সাইকেল চালাতে ভালোবাসে।"},
+ {name:"আরিয়ান",bio:"কম্পিউটার নিয়ে পড়ছে। প্রযুক্তি, ফুটবল আর রান্না শিখতে ভালোবাসে।"},
+ {name:"তানভীর",bio:"গণিত ও দাবা পছন্দ করে। পরিকল্পনা করে কাজ করতে স্বচ্ছন্দ।"},
+ {name:"সাদ",bio:"গান শোনা, বই পড়া আর প্রকৃতির মাঝে সময় কাটাতে ভালোবাসে।"},
+ {name:"নিলয়",bio:"ফটোগ্রাফি, ক্রিকেট আর নতুন জায়গা ঘুরে দেখতে পছন্দ করে।"},
+ {name:"আদিব",bio:"প্রযুক্তি নিয়ে জানতে, আঁকতে ও বন্ধুদের সঙ্গে আড্ডা দিতে ভালোবাসে।"},
+ {name:"ফারহান",bio:"গিটার শেখে, সিনেমা দেখে এবং নতুন কিছু তৈরি করতে ভালোবাসে।"}
+];
+const girls=[
+ {name:"নাবিলা",bio:"চারুকলার শিক্ষার্থী। ছবি আঁকা, বৃষ্টির দিন আর নতুন জায়গা ঘুরতে পছন্দ করে।"},
+ {name:"মেহরিন",bio:"স্থাপত্যের শিক্ষার্থী। স্কেচ, গাছপালা আর ভ্রমণের গল্প তার পছন্দ।"},
+ {name:"ইরা",bio:"লেখালেখি ও ফটোগ্রাফি ভালোবাসে, নতুন মানুষের গল্প শুনতে পছন্দ করে।"},
+ {name:"তাসনিম",bio:"নতুন ভাষা শেখে, ছবি তোলে আর বন্ধুদের সঙ্গে আড্ডা দিতে পছন্দ করে।"},
+ {name:"অর্পিতা",bio:"বই পড়া, বাগান করা আর ছোট ছোট মুহূর্তের ছবি তুলতে ভালোবাসে।"},
+ {name:"জারা",bio:"বিজ্ঞান, ভ্রমণ আর নতুন দক্ষতা শেখার প্রতি তার আগ্রহ।"},
+ {name:"ইশিতা",bio:"গান, ডিজাইন আর স্বেচ্ছাসেবামূলক কাজে সময় দিতে ভালোবাসে।"}
+];
+const storyOpenings=[
+ {place:"ঢাকা · এক বিকেল",title:"একটি বই থেকে শুরু",text:"বিশ্ববিদ্যালয়ের বইমেলায় একই বইয়ের দিকে হাত বাড়াতে গিয়ে তাদের প্রথম কথা। ছোট্ট হাসি আর কয়েক মিনিটের আলাপ থেকে শুরু হয় পরিচয়।",middle:"চায়ের দোকানে আবার দেখা। পড়াশোনা, পছন্দের গান আর ভবিষ্যতের স্বপ্ন নিয়ে কথা বলতে বলতে বন্ধুত্বটা ধীরে ধীরে গভীর হয়।",end:"তাদের দিনযাপন একরকম নয়। তবু তারা একে অপরের কথা শোনে, ভুল হলে স্বীকার করে এবং দুজনের স্বপ্নের জন্য জায়গা রাখে।"},
+ {place:"চট্টগ্রাম · স্বেচ্ছাসেবার দিন",title:"একসাথে কাজ করতে গিয়ে",text:"একটি পরিচ্ছন্নতা কর্মসূচিতে পাশাপাশি কাজ করতে গিয়ে তাদের পরিচয়। কাজ শেষে চায়ের কাপে আলাপ জমে ওঠে।",middle:"পরের কয়েক সপ্তাহে তারা নানা কাজে একে অপরকে সাহায্য করে। একসাথে কাজ করতে গিয়ে বোঝে, মত আলাদা হলেও সম্মান রাখা যায়।",end:"ব্যস্ততা আর মতের অমিল আসে, কিন্তু তারা কথা বলে সমাধান খোঁজে। নিজেদের আলাদা সময় ও পছন্দকেও গুরুত্ব দেয়।"},
+ {place:"রাজশাহী · লাইব্রেরি",title:"নীরব জায়গায় নতুন আলাপ",text:"লাইব্রেরিতে প্রায়ই দেখা হতো। একদিন একই টেবিলে বসে নোট ভাগাভাগি করতে গিয়ে পরিচয়ের শুরু।",middle:"পড়াশোনার বাইরেও বই, সিনেমা আর জীবনের পরিকল্পনা নিয়ে কথা হয়। বন্ধুত্বের সঙ্গে সঙ্গে একে অপরকে বোঝার চেষ্টাও বাড়ে।",end:"তারা জানে, সম্পর্ক মানে সবসময় একমত হওয়া নয়। তাই মতভেদ হলে থামে, শোনে, তারপর একসাথে সিদ্ধান্ত নেয়।"},
+ {place:"সিলেট · বইয়ের দোকান",title:"পছন্দের বইয়ের গল্প",text:"একটি ছোট বইয়ের দোকানে একই লেখকের বই খুঁজতে গিয়ে তাদের দেখা। বই নিয়ে মতের অমিল থেকেই মজার আলোচনা শুরু।",middle:"এরপর মাঝেমধ্যে দেখা, বই বিনিময় আর নতুন জায়গা ঘুরে দেখার পরিকল্পনা—এভাবেই পরিচয়টা আপন হয়ে ওঠে।",end:"তারা একে অপরকে বদলে দিতে চায় না। বরং নিজের মতো থাকার স্বাধীনতা রেখে পাশে থাকার চেষ্টা করে।"},
+ {place:"খুলনা · ক্যাম্পাসের বিকেল",title:"একটি সাধারণ বিকেল",text:"ক্যাম্পাসের সাংস্কৃতিক অনুষ্ঠানে স্বেচ্ছাসেবক হিসেবে কাজ করতে গিয়ে তাদের পরিচয়। কাজের ফাঁকে ছোট্ট আলাপ, তারপর নিয়মিত কথা।",middle:"একজন পরিকল্পনা করে চলতে পছন্দ করে, অন্যজন হঠাৎ নতুন কিছু করতে ভালোবাসে। এই পার্থক্য নিয়েই তাদের অনেক গল্প।",end:"কখনো পরিকল্পনা বদলায়, কখনো ভুল বোঝাবুঝি হয়। তারা চেষ্টা করে দোষারোপ না করে প্রয়োজন ও অনুভূতি স্পষ্ট করে বলতে।"}
+ ,{place:"ঢাকা · ভাঙা বিশ্বাস",title:"বিশ্বাসে ফাটল, নতুন শুরু",text:"একটি কঠিন সময়ে একজন অন্যজনের কাছে সত্যিটা গোপন করেছিল। বিষয়টি জানার পর দুজনের মধ্যে দূরত্ব তৈরি হয়।",middle:"কয়েকদিন কথা কমে যায়। পরে তারা শান্তভাবে বসে কী ঘটেছিল, কেন কষ্ট পেয়েছে এবং কোন সীমারেখা দরকার—সেসব নিয়ে কথা বলে।",end:"ক্ষমা চাইলেই সব আগের মতো হয় না। তারা ধীরে ধীরে বিশ্বাস ফিরিয়ে আনার সিদ্ধান্ত নেয়, তবে দুজনের সম্মতি ও সময়কে গুরুত্ব দিয়ে।"}
+ ,{place:"ক্যাম্পাস · ভুল বোঝাবুঝি",title:"একটি ভুল খবর",text:"বন্ধুর কাছ থেকে শোনা একটি কথাকে সত্যি ভেবে একজন অন্যজনকে সন্দেহ করে বসে। কথা না বলায় ভুল বোঝাবুঝি আরও বাড়ে।",middle:"পরে তারা সরাসরি কথা বলে বুঝতে পারে, শোনা কথার অনেকটাই অসম্পূর্ণ ছিল। দুজনেই নিজের প্রতিক্রিয়ার দায়িত্ব নেয়।",end:"তারা ঠিক করে, ভবিষ্যতে তৃতীয় কারও কথায় সিদ্ধান্ত না নিয়ে আগে একে অপরের কথা শুনবে।"}
+ ,{place:"রাজশাহী · দূরত্বের দিন",title:"দূরে থেকেও কথা বলা",text:"পড়াশোনা ও পরিবারের কারণে দুজনকে কিছুদিন আলাদা শহরে থাকতে হয়। সময়ের অমিল থেকে যোগাযোগ কমে যায়।",middle:"একজন নিজেকে অবহেলিত মনে করে, অন্যজন চাপের মধ্যে থাকে। তারা অভিযোগ না করে নিজেদের বাস্তবতা ও প্রয়োজন খুলে বলে।",end:"তারা যোগাযোগের বাস্তবসম্মত নিয়ম ঠিক করে—প্রতিদিন কথা বলতেই হবে এমন চাপ নয়, তবে গুরুত্বপূর্ণ বিষয়ে খোলামেলা থাকা জরুরি।"}
+ ,{place:"ক্যাফে · জমে থাকা অভিমান",title:"না বলা কথার ভার",text:"ছোট ছোট কষ্ট জমতে জমতে একদিন বড় ঝগড়ায় রূপ নেয়। দুজনেই ভাবে অন্যজন বুঝে নেবে, কিন্তু কেউ কিছু স্পষ্ট করে বলেনি।",middle:"শান্ত হওয়ার পর তারা একে অপরকে বাধা না দিয়ে কথা শোনে। কোন আচরণে কষ্ট হয়েছে, সেটি নির্দিষ্ট করে জানায়।",end:"তারা বুঝতে পারে, মনের কথা অনুমান করানোর চেয়ে সম্মানের সঙ্গে বলা ভালো। সম্পর্ক মেরামত হয় নিয়মিত ছোট চেষ্টায়।"}
+ ,{place:"অনলাইন · সীমারেখা",title:"একটি পোস্ট ঘিরে ঝামেলা",text:"একজনের ব্যক্তিগত ছবি বা কথা অনুমতি ছাড়া শেয়ার হওয়ায় অন্যজন অস্বস্তি বোধ করে। বিষয়টি নিয়ে তর্ক শুরু হয়।",middle:"তারা বোঝে, অনলাইনে কী শেয়ার করা যাবে তা দুজনের সম্মতিতে ঠিক হওয়া দরকার। যে ভুল করেছে সে দায়িত্ব নেয়।",end:"তারা ব্যক্তিগত গোপনীয়তা ও অনুমতির বিষয়ে স্পষ্ট সীমারেখা ঠিক করে, এবং তা মেনে চলার অঙ্গীকার করে।"}
+ ,{place:"বিকেলের হাঁটা · নতুন করে",title:"আলাদা হওয়ার পর কথা",text:"একসময়কার ভুল বোঝাবুঝি ও বারবার ঝগড়ার কারণে তারা দূরে সরে গিয়েছিল। কিছু সময় পর দুজনেই বুঝতে পারে, কিছু কথা অসমাপ্ত রয়ে গেছে।",middle:"তারা আবার কথা বলে, তবে আগের সম্পর্ক ফিরবেই এমন ধরে নেয় না। আগে শোনে, কী বদলেছে এবং দুজনেই আবার যোগাযোগে স্বচ্ছন্দ কি না।",end:"তারা ধীরে ধীরে বন্ধুত্ব ও বিশ্বাস গড়ার সুযোগ দেয়। নতুন শুরু মানে পুরোনো কষ্ট অস্বীকার করা নয়; বরং সীমারেখা ও দায়িত্ব স্পষ্ট রাখা।"}
+ ,{place:"বন্ধুদের আড্ডা · ঈর্ষা",title:"তুলনা থেকে দূরত্ব",text:"একজন অন্যজনকে বন্ধুদের সঙ্গে দেখে ঈর্ষান্বিত হয় এবং না বুঝেই অভিযোগ করে বসে।",middle:"কথা বলার পর বোঝা যায়, অনিশ্চয়তা থেকেই প্রতিক্রিয়াটি এসেছে। দুজনেই নিজেদের অনুভূতি ও স্বাধীনতার প্রয়োজন নিয়ে কথা বলে।",end:"তারা ঠিক করে, অস্বস্তি হলে অভিযোগ বা নিয়ন্ত্রণ নয়—সরাসরি কথা বলবে এবং একে অপরের বন্ধুত্বকে সম্মান করবে।"}
+ ,{place:"পরীক্ষার সময় · চাপ",title:"চাপের মধ্যে ভুল কথা",text:"পরীক্ষা ও কাজের চাপে দুজনেই ক্লান্ত। একদিন তুচ্ছ বিষয় নিয়ে কথা কাটাকাটি হয় এবং একজন কষ্টদায়ক কথা বলে ফেলে।",middle:"পরে সে নিজের কথার দায় নেয়। অন্যজনও নিজের কষ্ট জানায়, তবে ক্ষমা করতে সময় লাগলে সেটিও স্পষ্ট করে।",end:"তারা চাপের সময়ে বিরতি নেওয়া, পরে কথা বলা এবং অপমানজনক ভাষা এড়িয়ে চলার সিদ্ধান্ত নেয়।"}
+ ,{place:"পরিবারের অনুষ্ঠান · অগ্রাধিকার",title:"দুই দিকের দায়িত্ব",text:"একই দিনে একজনের পারিবারিক অনুষ্ঠান, অন্যজনের গুরুত্বপূর্ণ কাজ। কে কাকে সময় দেবে তা নিয়ে মনোমালিন্য হয়।",middle:"তারা বুঝতে পারে দুজনের দায়িত্বই বাস্তব। একে অপরকে দোষ না দিয়ে বিকল্প সময় ও সহায়তার উপায় খোঁজে।",end:"তারা প্রতিযোগিতা না করে পরিকল্পনা ভাগ করে নেয় এবং ভবিষ্যতে আগেভাগে কথা বলার সিদ্ধান্ত নেয়।"}
+ ,{place:"লাইব্রেরি · দ্বিতীয় সুযোগ",title:"কথা দিয়ে কথা না রাখা",text:"একজন বারবার প্রতিশ্রুতি দিয়ে তা রাখতে পারেনি। অন্যজনের বিশ্বাস কমে যায় এবং সম্পর্ক নিয়ে প্রশ্ন তৈরি হয়।",middle:"শুধু দুঃখিত বলার বদলে সে কেন এমন হয়েছে তা ব্যাখ্যা করে এবং বাস্তবসম্মত পরিবর্তনের কথা বলে। অন্যজনও নিজের সীমা জানায়।",end:"তারা ছোট ছোট কাজে ধারাবাহিকতা দেখে সিদ্ধান্ত নিতে চায়। বিশ্বাস সময় নিয়ে ফেরে, এবং কাউকে তাড়াহুড়ো করে ক্ষমা করতে হয় না।"}
+ ,{place:"ক্যাম্পাস · বিশ্বাসভঙ্গ",title:"বিশ্বাসভঙ্গের পর সিদ্ধান্ত",text:"একজন জানতে পারে, অন্যজন সম্পর্কের সীমারেখা অমান্য করে গোপনে অন্য কারও সঙ্গে ঘনিষ্ঠ যোগাযোগ রেখেছিল। এতে বিশ্বাস ভেঙে যায় এবং দুজনের ভবিষ্যৎ অনিশ্চিত হয়ে পড়ে।",middle:"তারা সত্যিটা নিয়ে কথা বলে—কী ঘটেছে, কোন সীমা ভাঙা হয়েছে, এবং সম্পর্ক চালিয়ে যেতে দুজনেই আদৌ স্বচ্ছন্দ কি না। কেউ কাউকে ক্ষমা করতে বা থেকে যেতে বাধ্য করে না।",end:"তারা বুঝতে পারে, নতুন করে বন্ধন গড়তে হলে সততা, দায় স্বীকার, সময় এবং স্পষ্ট সীমারেখা দরকার। সম্পর্ক আবার গড়বে কি না, সেটিও দুজনের স্বাধীন সিদ্ধান্ত।"}
+];
+let currentStory=null,phase=-1,index=0,score=68,answered=false,rounds=[],lastStoryKey="",lastPlotIndex=-1,weakChoices=[],lastQuestionSet=[];
+let tipTimer=null,tipPaused=false,tipRemaining=5000,tipStarted=0;
+let feedbackTimer=null,feedbackPaused=false,feedbackRemaining=5000,feedbackStarted=0;
+function mood(){return score>=80?["😊","ভালো আছে"]:score>=65?["🙂","মোটামুটি ভালো"]:score>=50?["😕","মন খারাপ"]:["🌧️","আরও যত্ন দরকার"]}
+function renderScore(){$("score").innerHTML=bn(score)+' <small>/ ১০০</small>';const m=mood();$("mood").textContent=m[0]+" "+m[1];}
+function shuffle(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function makeStory(){let b,g,key,plotIndex;do{b=boys[Math.floor(Math.random()*boys.length)];g=girls[Math.floor(Math.random()*girls.length)];key=b.name+"-"+g.name;}while(key===lastStoryKey);lastStoryKey=key;do{plotIndex=Math.floor(Math.random()*storyOpenings.length);}while(plotIndex===lastPlotIndex);lastPlotIndex=plotIndex;return {boy:b.name,girl:g.name,boyBio:b.bio,girlBio:g.bio,plot:storyOpenings[plotIndex]};}
+function makeRounds(){const all=[
+ {q:"{girl} মেসেজে বলল, ‘আজ মনটা ভালো নেই।’ তুমি কী করবে?",s:"তার অনুভূতিকে ছোট না করে পাশে থাকার চেষ্টা করো।",o:[["‘আবার কী হলো? এত ভাবো কেন!’",-10,"এভাবে বললে তার অনুভূতিকে তুচ্ছ মনে হতে পারে।","আগে জিজ্ঞেস করতে পারতে—‘কী হয়েছে বলতে ইচ্ছে করছে?’"],["‘বলতে ইচ্ছে করলে আমি শুনছি। এখন কথা না বললেও সমস্যা নেই।’",8,"তুমি তাকে নিজের গতিতে কথা বলার সুযোগ দিলে।","শুনতে চাওয়া এবং চাপ না দেওয়া—দুটোই যত্নের অংশ।"],["একটার পর একটা মেসেজ পাঠিয়ে কারণ জানতে চাওয়া",-6,"ভালো উদ্দেশ্য থাকলেও বারবার প্রশ্ন চাপ তৈরি করতে পারে।","একটু সময় দিয়ে পরে খোঁজ নিলে সে স্বস্তি পেতে পারে।"]]},
+ {q:"তোমাদের দেখা করার কথা ছিল, কিন্তু {girl}-এর জরুরি কাজ পড়ে গেল।",s:"পরিকল্পনা বদলালে দুজনের সময় ও প্রয়োজনকে গুরুত্ব দাও।",o:[["রাগ করে বলা, ‘তোমার কাছে আমি গুরুত্বপূর্ণ নই।’",-9,"এতে অপরাধবোধ তৈরি হতে পারে, সমস্যার সমাধান হয় না।","হতাশার কথা শান্তভাবে বলে নতুন সময় ঠিক করা ভালো।"],["তার কাজটা বুঝে নিয়ে দুজনের সুবিধামতো নতুন সময় ঠিক করা",8,"তুমি তার দায়িত্বকে সম্মান করলে, আবার নিজের সময়ের কথাও রাখলে।","বোঝাপড়া মানে নিজের প্রয়োজন চেপে রাখা নয়—সমাধান খোঁজা।"],["কিছু না বলে হঠাৎ যোগাযোগ বন্ধ করে দেওয়া",-7,"নীরব শাস্তি দিলে ভুল বোঝাবুঝি বাড়তে পারে।","কষ্ট পেলে সেটা স্পষ্ট ও সম্মানজনকভাবে বলা ভালো।"]]},
+ {q:"বন্ধুদের সামনে {girl} একটি ভুল কথা বলে ফেলল। তুমি কী করবে?",s:"সবার সামনে অপমান না করে ব্যক্তিগতভাবে কথা বলো।",o:[["সবার সামনে খোঁচা দিয়ে হাসাহাসি করা",-8,"এতে সে বিব্রত বা অসম্মানিত বোধ করতে পারে।","পরে একান্তে শান্তভাবে বিষয়টা বলা বেশি সহায়ক।"],["সবার সামনে বিষয়টা না বাড়িয়ে পরে আলাদা করে বলা",8,"তুমি তার সম্মান বজায় রাখলে এবং কথা বলার সুযোগ রাখলে।","সমস্যা নিয়ে কথা বলা যায়, কাউকে ছোট না করেও।"],["তার হয়ে সবসময় কথা বলে দেওয়া",-4,"সাহায্য করতে গিয়ে তার নিজের কথা বলার সুযোগ কেড়ে নিতে পারো।","আগে জিজ্ঞেস করো—সে কি তোমার সাহায্য চায়?"]] },
+ {q:"{girl} বলল, আজ কিছুটা নিজের মতো সময় কাটাতে চায়।",s:"ব্যক্তিগত সময় ও স্বাধীনতা সুস্থ সম্পর্কের স্বাভাবিক অংশ।",o:[["তার সিদ্ধান্তকে সম্মান করে নিজের কাজেও মন দেওয়া",8,"তুমি তার ব্যক্তিগত জায়গাকে সম্মান করলে।","কাছের সম্পর্কেও দুজনের আলাদা সময় থাকা স্বাভাবিক।"],["‘আমাকে ভালোবাসলে সময় দিতেই হবে’ বলা",-10,"ভালোবাসাকে শর্ত বানালে চাপ তৈরি হয়।","চাহিদা নিয়ে কথা বলো, কিন্তু জোর কোরো না।"],["তার বন্ধুদের কাছে বারবার খোঁজ নেওয়া",-9,"এতে ব্যক্তিগত সীমারেখা ভাঙতে পারে।","বিশ্বাস ও সরাসরি কথোপকথনই ভালো পথ।"]]},
+ {q:"একটি ভুল বোঝাবুঝিতে {boy} ও {girl}—দুজনেরই মন খারাপ হয়েছে।",s:"দোষারোপের বদলে নিজের অনুভূতি ও শোনার ইচ্ছা প্রকাশ করো।",o:[["কে জিতবে তা প্রমাণ করতে তর্ক চালিয়ে যাওয়া",-8,"সম্পর্ক কোনো প্রতিযোগিতা নয়; জেতার চেষ্টা দূরত্ব বাড়ায়।","‘আমি এমন অনুভব করেছি’—এভাবে নিজের দিকটা বোঝাও।"],["নিজের অংশের ভুল স্বীকার করে তার কথাও মন দিয়ে শোনা",9,"দায়িত্ব নেওয়া ও মন দিয়ে শোনা বিশ্বাস গড়তে সাহায্য করে।","ক্ষমা চাওয়া দুর্বলতা নয়; আচরণ বদলানোও জরুরি।"],["সমস্যা এড়িয়ে এমন ভান করা যে কিছুই হয়নি",-5,"অমীমাংসিত কষ্ট পরে আবার ফিরে আসতে পারে।","দুজন শান্ত হলে বিষয়টা নিয়ে কথা বলার সময় ঠিক করো।"]]},
+ {q:"{girl} কোনো বিষয়ে তোমার সঙ্গে একমত নয়।",s:"মতভেদ থাকলেও সম্মান বজায় রাখা যায়।",o:[["তার মতামত শুনে নিজের যুক্তি শান্তভাবে বলা",8,"দুজনের মত আলাদা হলেও সম্মান বজায় থাকল।","সমাধান সবসময় একমত হওয়া নয়—কখনো মতভেদ মেনেও চলা।"],["তার মতকে বোকামি বলা",-10,"অপমান করলে আলোচনা বন্ধ হয়ে যেতে পারে।","মতকে প্রশ্ন করো, মানুষটিকে আক্রমণ কোরো না।"],["চুপ করিয়ে নিজের সিদ্ধান্ত চাপিয়ে দেওয়া",-9,"একতরফা সিদ্ধান্তে সমান অংশীদারিত্ব থাকে না।","যে সিদ্ধান্ত দুজনকে প্রভাবিত করে, তাতে দুজনের মত দরকার।"]]},
+ {q:"{boy} একটি গুরুত্বপূর্ণ কথা বলতে চাইছে, কিন্তু {girl} তখন ব্যস্ত। কী করা ভালো?",s:"কথা বলার জন্য দুজনের উপযুক্ত সময় খুঁজে নেওয়া জরুরি।",o:[["বারবার কথা বলার জন্য চাপ দেওয়া",-7,"ব্যস্ত সময়ে চাপ দিলে অস্বস্তি বাড়তে পারে।","কখন কথা বলা যাবে, সেটা জিজ্ঞেস করো।"],["কথাটি জরুরি কি না জানিয়ে সুবিধামতো সময় ঠিক করা",8,"তুমি তার সময়কে সম্মান করেও নিজের প্রয়োজন জানালে।","সময় ঠিক করে মনোযোগ দিয়ে কথা বলা ভালো।"],["অভিমান করে আর কখনো কথা না বলা",-9,"এতে সমস্যার সমাধান না হয়ে দূরত্ব বাড়ে।","নিজের অনুভূতি সরাসরি ও শান্তভাবে জানাও।"]]},
+ {q:"{girl} একটি নতুন সুযোগ পেয়েছে, কিন্তু {boy} বিষয়টি নিয়ে অনিশ্চিত।",s:"একজনের অগ্রগতিতে অন্যজনের সমর্থন ও খোলামেলা আলোচনা গুরুত্বপূর্ণ।",o:[["তার হয়ে সিদ্ধান্ত নিয়ে দেওয়া",-9,"তার নিজের সিদ্ধান্ত নেওয়ার অধিকার কমে যায়।","তার ভাবনা শোনো, প্রয়োজন হলে মতামত দাও।"],["সুযোগটির ভালো-মন্দ নিয়ে কথা বলে সিদ্ধান্ত তার ওপর ছেড়ে দেওয়া",9,"তুমি সমর্থন দিলে, আবার তার স্বাধীনতাও রাখলে।","সহায়তা মানে নিয়ন্ত্রণ নয়।"],["নিজের ভয় দেখিয়ে তাকে সুযোগটি ছাড়তে বলা",-8,"ভয় দেখালে তার আত্মবিশ্বাসে প্রভাব পড়তে পারে।","নিজের উদ্বেগের কারণ ব্যাখ্যা করো, চাপ দিও না।"]]},
+ {q:"কথা বলতে গিয়ে {boy} বুঝল, তার একটি মন্তব্যে {girl} কষ্ট পেয়েছে।",s:"প্রভাব বুঝতে পারা এবং দায়িত্ব নেওয়া সম্পর্কের গুরুত্বপূর্ণ অংশ।",o:[["‘এত সিরিয়াস হওয়ার কী আছে’ বলা",-10,"এতে তার অনুভূতি অস্বীকার করা হয়।","কথাটি কীভাবে লেগেছে তা মন দিয়ে শোনো।"],["কষ্ট দেওয়ার জন্য দুঃখ প্রকাশ করে বোঝার চেষ্টা করা",9,"তুমি নিজের কথার প্রভাব স্বীকার করলে।","ক্ষমা চাওয়ার সঙ্গে ভবিষ্যতে আচরণ বদলানো জরুরি।"],["বিষয়টি এড়িয়ে অন্য প্রসঙ্গ তোলা",-6,"এতে কষ্টটা অমীমাংসিত থেকে যেতে পারে।","সময় নিয়ে হলেও বিষয়টি নিয়ে কথা বলো।"]]},
+ {q:"দুজনেরই ছুটির দিনে আলাদা পরিকল্পনা আছে। কীভাবে সামলাবে?",s:"নিজস্ব আগ্রহ ও একসাথে সময়—দুটোরই জায়গা থাকা দরকার।",o:[["একজনের পরিকল্পনা বাতিল করতে বাধ্য করা",-9,"জোর করলে বিরক্তি ও চাপ তৈরি হতে পারে।","দুজনের পরিকল্পনাকে সম্মান করে অন্য সময় খুঁজে নাও।"],["আলাদা পরিকল্পনা মেনে নিয়ে অন্যদিন একসাথে সময় রাখা",8,"তোমরা স্বাধীনতা ও সম্পর্ক—দুটোকেই গুরুত্ব দিলে।","ভারসাম্য মানে সবসময় একসাথে থাকা নয়।"],["কিছু না বলে মন খারাপ জমিয়ে রাখা",-5,"না বললে অন্যজন তোমার প্রয়োজন বুঝতে নাও পারে।","নিজের ইচ্ছা ও অনুভূতি পরিষ্কারভাবে জানাও।"]]}
+ ,{q:"{boy} জানতে পারল, {girl} অন্য কারও সঙ্গে ব্যক্তিগত কথা শেয়ার করেছে—কিন্তু বিষয়টি আগে আলোচনা হয়নি। কী করবে?",s:"অনুমান না করে ঘটনা, অনুভূতি ও ব্যক্তিগত সীমারেখা নিয়ে কথা বলো।",o:[["প্রমাণ না জেনে বিশ্বাসঘাতক বলে দোষ দেওয়া",-10,"তথ্য না জেনে অভিযোগ করলে আস্থা আরও নষ্ট হতে পারে।","কী ঘটেছে তা শান্তভাবে জানতে চাও এবং নিজের অস্বস্তি বোঝাও।"],["কী শেয়ার হয়েছে, কেন হয়েছে এবং ভবিষ্যতের সীমা কী হবে তা আলোচনা করা",9,"তুমি বিষয়টি পরিষ্কার করার সুযোগ দিলে।","বিশ্বাসের জন্য স্বচ্ছতা ও পারস্পরিক সম্মতি জরুরি।"],["তার ফোন বা অ্যাকাউন্ট পরীক্ষা করতে চাওয়া",-10,"গোপনীয়তা ভাঙা সমস্যার সমাধান নয়।","সরাসরি কথা বলো; প্রয়োজন হলে নিজের সীমা নির্ধারণ করো।"]]},
+ {q:"একটি পুরোনো মেসেজ দেখে {boy}-এর মনে সন্দেহ তৈরি হলো।",s:"সন্দেহ হলে যাচাই ও কথোপকথন দরকার, নজরদারি নয়।",o:[["রাগের মাথায় সম্পর্ক শেষ বলে দেওয়া",-8,"তথ্য না জেনে বড় সিদ্ধান্ত নেওয়া ঠিক নাও হতে পারে।","আগে প্রেক্ষাপট জেনে নিজের অনুভূতি জানাও।"],["মেসেজের প্রেক্ষাপট জানতে শান্তভাবে কথা বলা",8,"তুমি অনুমানের বদলে আলোচনার পথ নিলে।","কঠিন কথাও সম্মান রেখে বলা যায়।"],["বন্ধুদের দিয়ে গোপনে খোঁজ করানো",-7,"তৃতীয় পক্ষের মাধ্যমে খোঁজ নিলে ভুল তথ্য ছড়াতে পারে।","সরাসরি কথা বলাই ভালো।"]]},
+ {q:"ঝগড়ার সময় {girl} বলল, সে এখন কথা বলতে পারছে না; একটু সময় চায়।",s:"বিরতি নেওয়া মানে সমস্যা এড়িয়ে যাওয়া নয়, যদি পরে কথা বলার সময় ঠিক হয়।",o:[["তার পিছু নিয়ে কথা বলতেই বাধ্য করা",-9,"চাপ দিলে পরিস্থিতি আরও উত্তপ্ত হতে পারে।","বিরতি মেনে নিয়ে কখন আবার কথা হবে ঠিক করো।"],["সময় দিয়ে পরে শান্তভাবে আলোচনা করা",9,"দুজনেরই শান্ত হওয়ার সুযোগ তৈরি হলো।","বিরতি ও ফিরে এসে কথা বলা—দুটোই জরুরি।"],["শাস্তি দিতে কয়েকদিন যোগাযোগ বন্ধ রাখা",-8,"নীরব শাস্তি আস্থা কমায়।","নিজের প্রয়োজন জানিয়ে সম্মত সময় নাও।"]]},
+ {q:"{boy} বুঝল, আগের একটি ঘটনায় সে সত্য গোপন করেছিল। এখন কী করা উচিত?",s:"বিশ্বাস ফিরতে সত্য বলা, দায় নেওয়া এবং ধারাবাহিক পরিবর্তন দরকার।",o:[["ধরা না পড়লে বিষয়টি না তোলা",-10,"গোপনীয়তা পরে আরও বড় আঘাত দিতে পারে।","সত্য বলার উপযুক্ত সময় বেছে নিয়ে দায় স্বীকার করো।"],["সত্যি বলা, অজুহাত না দিয়ে প্রশ্নের উত্তর দেওয়া",9,"তুমি বিশ্বাস পুনর্গঠনের প্রথম পদক্ষেপ নিলে।","ক্ষমা চাওয়ার পাশাপাশি পরিবর্তন দেখাতে হয়।"],["অন্য কাউকে দায়ী করা",-9,"দায় এড়ালে সমস্যা মেটে না।","নিজের সিদ্ধান্তের দায়িত্ব নাও।"]]},
+ {q:"{girl} আগের একটি কষ্টের কথা আবার তুলল, যদিও {boy} ভেবেছিল বিষয়টি মিটে গেছে।",s:"কারও কষ্টের সময়সীমা নির্ধারণ করে দেওয়া যায় না।",o:[["‘এতদিন পরও এটা নিয়ে আছ?’ বলা",-8,"এতে তার অনুভূতি অগ্রাহ্য হতে পারে।","কেন বিষয়টি এখনও কষ্ট দেয় তা শোনো।"],["কী বদলালে সে নিরাপদ বোধ করবে তা জানতে চাওয়া",9,"তুমি সমাধান ও ধারাবাহিক পরিবর্তনের দিকে এগোলে।","বিশ্বাস ফিরতে সময় লাগতে পারে।"],["আলোচনা বন্ধ করে দেওয়া",-7,"অমীমাংসিত বিষয় আবার ফিরে আসতে পারে।","প্রয়োজনে বিরতি নিয়ে পরে আলোচনা করো।"]]},
+ {q:"একটি বড় ঝগড়ার পর দুজনেই আবার সম্পর্ক ঠিক করতে চায়, কিন্তু কীভাবে শুরু করবে বুঝতে পারছে না।",s:"নতুন শুরুতে ছোট, সম্মত ও বাস্তব পদক্ষেপ নাও।",o:[["আগের মতো সবকিছু এখনই করতে বলা",-8,"তাড়াহুড়ো করলে চাপ তৈরি হতে পারে।","ধীরে এগোনোর বিষয়ে দুজনের সম্মতি নাও।"],["আগে কী কষ্ট দিয়েছে তা শুনে ছোট একটি পরিবর্তন ঠিক করা",9,"এতে কথার বদলে কাজে পরিবর্তনের সুযোগ তৈরি হয়।","বিশ্বাস ছোট ধারাবাহিক আচরণে গড়ে ওঠে।"],["সব ভুলে যেতে বলা",-9,"কষ্ট অস্বীকার করলে সমাধান হয় না।","অতীত স্বীকার করে ভবিষ্যতের নিয়ম ঠিক করো।"]]},
+ {q:"{boy} দেখে {girl} তার বন্ধুদের সঙ্গে সময় কাটাচ্ছে, কিন্তু তাকে আমন্ত্রণ জানায়নি।",s:"নিজস্ব বন্ধুত্ব ও আলাদা সময়কে সম্মান করো; প্রয়োজন হলে নিজের অনুভূতি বলো।",o:[["বন্ধুদের সামনে তাকে অপমান করা",-9,"এতে অস্বস্তি ও দ্বন্দ্ব বাড়বে।","পরে একান্তে নিজের অনুভূতি জানাও।"],["সে কেন আলাদা সময় চেয়েছে তা জিজ্ঞেস করে নিজের অনুভূতি বলা",8,"তুমি অনুমান না করে বোঝার চেষ্টা করলে।","দুজনের আলাদা সামাজিক পরিসর থাকা স্বাভাবিক।"],["তার বন্ধুদের সঙ্গে যোগাযোগ বন্ধ করতে বলা",-10,"এটি নিয়ন্ত্রণমূলক আচরণ।","বিশ্বাস ও সীমারেখা নিয়ে কথা বলো।"]]},
+ {q:"একজনের ভুলের কারণে অন্যজনের গুরুত্বপূর্ণ পরিকল্পনা নষ্ট হয়েছে।",s:"দায় স্বীকার, ক্ষতি পুষিয়ে দেওয়ার চেষ্টা এবং ভবিষ্যৎ পরিকল্পনা জরুরি।",o:[["‘এত ছোট ব্যাপার’ বলে উড়িয়ে দেওয়া",-8,"অন্যজনের কাছে বিষয়টি গুরুত্বপূর্ণ হতে পারে।","তার অসুবিধা স্বীকার করো।"],["দুঃখ প্রকাশ করে কীভাবে ঠিক করা যায় তা জিজ্ঞেস করা",9,"তুমি দায় নিয়ে সমাধান খুঁজলে।","কথার সঙ্গে বাস্তব পদক্ষেপও দরকার।"],["উল্টো তার ওপর দোষ চাপানো",-9,"দোষারোপে সমাধান পিছিয়ে যায়।","নিজের অংশের দায়িত্ব নাও।"]]},
+ {q:"{girl} বলল, সে সম্পর্ক নিয়ে কিছুটা অনিশ্চিত এবং ভাবার সময় চায়।",s:"অন্যজনের সিদ্ধান্ত ও নিজের আবেগ—দুটোকেই সম্মান করতে হয়।",o:[["বারবার সিদ্ধান্ত বদলাতে চাপ দেওয়া",-10,"চাপ দিলে স্বচ্ছ সিদ্ধান্ত পাওয়া কঠিন।","সময় ও সীমা নিয়ে সম্মত হও।"],["তার প্রয়োজনীয় সময় মেনে নিয়ে নিজের অনুভূতিও জানানো",9,"তুমি সম্মান ও আত্মসম্মান দুটোই রাখলে।","দুজনের ইচ্ছা ও স্বস্তি গুরুত্বপূর্ণ।"],["ভয় দেখিয়ে সম্পর্ক ধরে রাখার চেষ্টা",-10,"ভয় বা অপরাধবোধ দিয়ে সম্পর্ক রাখা স্বাস্থ্যকর নয়।","সৎভাবে কথা বলো এবং নিজের সীমাও বোঝো।"]]},
+ {q:"বন্ধুরা {boy} ও {girl}-এর ঝগড়ায় পক্ষ নিতে বলছে।",s:"ব্যক্তিগত সমস্যায় গোপনীয়তা ও নিরপেক্ষতা বজায় রাখা ভালো।",o:[["সব ব্যক্তিগত কথা বন্ধুদের কাছে ছড়িয়ে দেওয়া",-8,"এতে আস্থা ও গোপনীয়তা নষ্ট হতে পারে।","প্রয়োজনে বিশ্বস্ত সহায়তা নাও, তবে ব্যক্তিগত তথ্যের সম্মান রাখো।"],["বন্ধুদের পক্ষ না নিয়ে দুজনের মধ্যে কথা বলার সুযোগ রাখা",8,"তুমি বাইরের চাপ কমালে।","নিজেদের বিষয় নিজেদের সম্মতিতে সমাধান করো।"],["বন্ধুদের দিয়ে অন্যজনকে চাপ দেওয়া",-9,"চাপ বাড়লে দ্বন্দ্ব আরও বাড়ে।","সরাসরি ও নিরাপদ কথোপকথন বেছে নাও।"]]},
+ {q:"{boy} বারবার একই ভুল করছে, যদিও আগে ক্ষমা চেয়েছে।",s:"ক্ষমার পাশাপাশি আচরণে ধারাবাহিক পরিবর্তন প্রয়োজন।",o:[["শুধু ক্ষমা চেয়ে আবার একই কাজ করা",-9,"কথা ও কাজ না মিললে বিশ্বাস কমে।","কীভাবে আচরণ বদলাবে তা নির্দিষ্ট করো।"],["ভুলের ধরন বুঝে বাস্তব পরিবর্তনের পরিকল্পনা করা",9,"তুমি দায়কে কাজে রূপ দিলে।","পরিবর্তন সময় নিয়ে প্রমাণিত হয়।"],["অন্যজনকে অতিরিক্ত সংবেদনশীল বলা",-8,"এতে তার অভিজ্ঞতা অস্বীকার হয়।","প্রভাব বুঝে দায়িত্ব নাও।"]]},
+ {q:"একজন জানতে পারল, অন্যজন তাদের ব্যক্তিগত কথা অনলাইনে পোস্ট করেছে।",s:"ডিজিটাল গোপনীয়তার জন্য স্পষ্ট সম্মতি জরুরি।",o:[["পাল্টা তার ব্যক্তিগত কথা পোস্ট করা",-10,"প্রতিশোধে গোপনীয়তা আরও ভাঙে।","পোস্ট সরাতে বলা এবং ভবিষ্যৎ সীমা ঠিক করো।"],["কেন কষ্ট হয়েছে জানিয়ে পোস্ট সরাতে অনুরোধ করা",9,"তুমি সমস্যা ও সীমারেখা স্পষ্ট করলে।","ব্যক্তিগত বিষয় শেয়ার করার আগে অনুমতি দরকার।"],["কিছু না বলে ক্ষোভ জমিয়ে রাখা",-5,"অন্যজন সমস্যাটি বুঝতে নাও পারে।","শান্তভাবে নিজের অস্বস্তি জানাও।"]]},
+ {q:"{girl} একটি বিষয়ে ‘না’ বলেছে, কিন্তু {boy} বিষয়টি মেনে নিতে পারছে না।",s:"না-কে সম্মান করা পারস্পরিক নিরাপত্তা ও আস্থার অংশ।",o:[["বারবার অনুরোধ করে রাজি করানোর চেষ্টা",-9,"বারবার চাপ দেওয়া সীমারেখা অমান্য করতে পারে।","তার সিদ্ধান্ত মেনে নাও।"],["তার সিদ্ধান্ত মেনে নিয়ে নিজের অনুভূতি সম্মানের সঙ্গে বলা",8,"তুমি তার সীমারেখা সম্মান করলে।","মতভেদ থাকলেও সম্মান থাকা জরুরি।"],["অভিমান দেখিয়ে সিদ্ধান্ত বদলাতে বাধ্য করা",-10,"অপরাধবোধ তৈরি করা চাপের আচরণ।","নিজের অনুভূতি বলো, কিন্তু সিদ্ধান্ত চাপিয়ে দিও না।"]]},
+ {q:"একজনের সাফল্যে অন্যজন নিজেকে পিছিয়ে পড়া মনে করছে।",s:"তুলনা না করে অনুভূতি ও পারস্পরিক সমর্থনের জায়গা তৈরি করো।",o:[["সাফল্যকে ছোট করে দেখা",-8,"এতে আনন্দ ভাগ করার সুযোগ নষ্ট হয়।","নিজের অনিশ্চয়তা নিয়ে খোলামেলা কথা বলো।"],["নিজের অনুভূতি জানিয়ে তার সাফল্যে অভিনন্দন দেওয়া",9,"তুমি দুজনের অনুভূতিকেই জায়গা দিলে।","একজনের অগ্রগতি অন্যজনের ব্যর্থতা নয়।"],["প্রতিযোগিতা শুরু করা",-7,"সম্পর্ককে প্রতিযোগিতা বানালে দূরত্ব বাড়তে পারে।","নিজের লক্ষ্য আলাদা করে ঠিক করো।"]]},
+ {q:"{boy} ও {girl} ভবিষ্যৎ নিয়ে একমত নয়।",s:"সব বিষয়ে একমত হওয়া জরুরি নয়, তবে গুরুত্বপূর্ণ প্রত্যাশা পরিষ্কার হওয়া দরকার।",o:[["একজনের স্বপ্নকে অগ্রাহ্য করা",-9,"এতে দীর্ঘমেয়াদি অসন্তোষ তৈরি হতে পারে।","দুজনের অগ্রাধিকার মন দিয়ে শোনো।"],["কোন বিষয়গুলোতে সমঝোতা সম্ভব তা খোলামেলা আলোচনা করা",9,"তোমরা বাস্তবসম্মত পথ খুঁজলে।","সমঝোতা যেন একতরফা ত্যাগ না হয়।"],["কথা না বলে ভবিষ্যৎ নিয়ে ধরে নেওয়া",-6,"অনুমান ভুল বোঝাবুঝি বাড়ায়।","প্রত্যাশা স্পষ্ট করে বলো।"]]},
+ {q:"ঝগড়ার সময় একজন অপমানজনক ভাষা ব্যবহার করেছে। পরে কী করা উচিত?",s:"কষ্টের কথা বলা যায়, কিন্তু অপমানকে স্বাভাবিক করা উচিত নয়।",o:[["এটাকে স্বাভাবিক বলে মেনে নেওয়া",-9,"বারবার অপমান গ্রহণযোগ্য নয়।","স্পষ্টভাবে জানাও কোন আচরণ গ্রহণযোগ্য নয়।"],["আচরণের প্রভাব জানিয়ে ভবিষ্যতের সীমা ঠিক করা",9,"তুমি সম্মানজনক যোগাযোগের শর্ত স্পষ্ট করলে।","সীমারেখা ও দায়িত্ব দুটোই জরুরি।"],["পাল্টা আরও অপমান করা",-10,"এতে দ্বন্দ্ব বাড়ে।","শান্ত না হওয়া পর্যন্ত বিরতি নাও।"]]},
+ {q:"একজন সম্পর্ক থেকে বিরতি বা দূরত্ব চাইছে। অন্যজন কী করবে?",s:"সম্পর্কের ভবিষ্যৎ নিয়ে সিদ্ধান্তে দুজনের সম্মতি জরুরি।",o:[["তার সিদ্ধান্তকে অস্বীকার করে যোগাযোগ চালিয়ে যাওয়া",-10,"এতে সীমারেখা ভাঙে।","তার অনুরোধ সম্মান করো।"],["কী ধরনের দূরত্ব দরকার তা স্পষ্ট করে নিজের প্রয়োজনও জানানো",8,"স্পষ্টতা দুজনকে সিদ্ধান্ত বুঝতে সাহায্য করে।","সীমা ও যোগাযোগের নিয়ম সম্মতিতে ঠিক করো।"],["বন্ধুদের দিয়ে তাকে রাজি করানোর চেষ্টা",-8,"বাইরের চাপ সিদ্ধান্তকে জটিল করে।","সরাসরি সম্মানজনক কথোপকথন করো।"]]},
+ {q:"{girl} বলল, আগের বিশ্বাসভঙ্গের পর সে এখনও পুরোপুরি স্বস্তি পাচ্ছে না।",s:"বিশ্বাস ফেরাতে সময়, স্বচ্ছতা ও ধারাবাহিক আচরণ দরকার।",o:[["‘ক্ষমা তো চেয়েছি’ বলে তাড়া দেওয়া",-9,"ক্ষমা চাওয়া মানেই সঙ্গে সঙ্গে আস্থা ফিরে আসে না।","তার সময়কে সম্মান করো।"],["কী করলে ধীরে ধীরে আস্থা ফিরতে পারে তা দুজনে মিলে ঠিক করা",9,"তোমরা বাস্তব পদক্ষেপ নিয়ে কথা বললে।","বিশ্বাস কথায় নয়, ধারাবাহিকতায় গড়ে ওঠে।"],["বিষয়টি আর কখনো তুলতে নিষেধ করা",-8,"এতে তার কষ্ট প্রকাশের জায়গা বন্ধ হয়।","নিরাপদভাবে কথা বলার সুযোগ রাখো।"]]},
+ {q:"একজনের ভুল সিদ্ধান্তে দুজনের বন্ধুত্বের একটি গ্রুপে অস্বস্তি তৈরি হয়েছে।",s:"ব্যক্তিগত দ্বন্দ্ব সামলাতে অন্যদের সম্মান ও গোপনীয়তা বজায় রাখো।",o:[["গ্রুপে দীর্ঘ তর্ক শুরু করা",-8,"সবার সামনে তর্ক সমস্যা বাড়াতে পারে।","একান্তে কথা বলো।"],["প্রয়োজনে সংক্ষিপ্তভাবে ভুল স্বীকার করে ব্যক্তিগতভাবে সমাধান করা",8,"তুমি পরিস্থিতি না বাড়িয়ে দায়িত্ব নিলে।","যাদের প্রভাব পড়েছে তাদের সম্মান করো।"],["অন্যজনকে একা করে দেওয়ার চেষ্টা",-10,"সামাজিকভাবে বিচ্ছিন্ন করা ক্ষতিকর।","সমস্যা ও ব্যক্তিকে আলাদা রাখো।"]]},
+ {q:"একজনের কাছে গুরুত্বপূর্ণ একটি দিন অন্যজন ভুলে গেছে।",s:"ভুল স্বীকার ও ভবিষ্যতে মনোযোগী হওয়া আন্তরিকতার অংশ।",o:[["‘এত কিছু মনে রাখা সম্ভব নয়’ বলে উড়িয়ে দেওয়া",-6,"অন্যজনের কাছে দিনটি গুরুত্বপূর্ণ হতে পারে।","তার অনুভূতি বোঝার চেষ্টা করো।"],["দুঃখ প্রকাশ করে দিনটি তার কাছে কেন গুরুত্বপূর্ণ তা শোনা",8,"তুমি অনুভূতিকে গুরুত্ব দিলে।","ছোট যত্নও সম্পর্কের অংশ।"],["অজুহাত বানিয়ে দায় এড়ানো",-7,"অজুহাত আস্থা কমাতে পারে।","সৎভাবে ভুল স্বীকার করো।"]]},
+ {q:"একটি কঠিন আলোচনায় দুজনেই আবেগপ্রবণ হয়ে পড়েছে।",s:"প্রয়োজনে বিরতি নিয়ে পরে আলোচনায় ফিরে আসা ভালো।",o:[["কথা জিততে আরও জোরে বলা",-8,"উত্তেজনা বাড়লে বোঝাপড়া কঠিন হয়।","বিরতি নিয়ে শান্ত হও।"],["কিছুক্ষণ বিরতি নিয়ে নির্দিষ্ট সময়ে আবার কথা বলা",9,"তোমরা আলোচনা বন্ধ না করে সময় নিলে।","শান্তভাবে ফিরে আসা জরুরি।"],["কথা শেষ না করেই সব যোগাযোগ বন্ধ করা",-8,"এতে অনিশ্চয়তা বাড়তে পারে।","বিরতির কথা স্পষ্ট করে জানাও।"]]}
+ ];
+ all.push(
+ {q:"{boy} ও {girl} একটি বিষয়ে একে অপরের কথা ভুলভাবে বুঝেছে। কী করা ভালো?",s:"শোনা কথা বা অনুমানের বদলে সরাসরি ব্যাখ্যা চাও।",o:[["অন্যজনের উদ্দেশ্য নিজে থেকেই ধরে নেওয়া",-8,"অনুমান ভুল হলে অকারণ দূরত্ব তৈরি হয়।","কী বোঝাতে চেয়েছিল, তা সরাসরি জিজ্ঞেস করো।"],["দুজনের বক্তব্য আলাদা করে শুনে ভুল বোঝা জায়গাটি পরিষ্কার করা",9,"তোমরা তথ্য ও অনুভূতি আলাদা করে দেখতে পারলে।","আগে বোঝার চেষ্টা, পরে প্রতিক্রিয়া।"],["বন্ধুদের দিয়ে কে ঠিক তা নির্ধারণ করানো",-6,"বাইরের মতামত জটিলতা বাড়াতে পারে।","প্রয়োজনে নিরপেক্ষ সহায়তা নাও, কিন্তু নিজেদের কথাও শোনো।"]]},
+ {q:"{girl} বলল, আগের ঝগড়ার সময় {boy}-এর একটি কথা এখনও মনে কষ্ট দেয়।",s:"পুরোনো কষ্টের কথা উঠলে আত্মপক্ষ সমর্থনের আগে শোনো।",o:[["‘ওটা তো অনেক আগের কথা’ বলে থামিয়ে দেওয়া",-8,"এতে তার অনুভূতিকে গুরুত্বহীন মনে হতে পারে।","কেন এখনও কষ্ট হচ্ছে তা মন দিয়ে শোনো।"],["কথাটির প্রভাব স্বীকার করে কীভাবে ঠিক করা যায় জিজ্ঞেস করা",9,"তুমি কষ্টের প্রভাবকে গুরুত্ব দিলে।","দায় স্বীকারের সঙ্গে আচরণ বদলাও।"],["পাল্টা তার পুরোনো ভুল তুলে ধরা",-9,"এতে আলোচনা দোষারোপে পরিণত হয়।","একবারে একটি বিষয় নিয়ে কথা বলো।"]]},
+ {q:"একজন অন্যজনের অনুমতি ছাড়া তার ব্যক্তিগত ছবি শেয়ার করেছে।",s:"ছবি ও ব্যক্তিগত তথ্য শেয়ারে স্পষ্ট সম্মতি দরকার।",o:[["‘এতে এমন কী হয়েছে’ বলে উড়িয়ে দেওয়া",-9,"ব্যক্তিগত গোপনীয়তা ক্ষুণ্ণ হতে পারে।","তার অস্বস্তি স্বীকার করে ছবি সরাও।"],["ছবি সরিয়ে ভবিষ্যতে অনুমতি নেওয়ার প্রতিশ্রুতি দেওয়া",9,"তুমি সীমারেখা মেনে নেওয়ার দায়িত্ব নিলে।","অনুমতি ছাড়া ব্যক্তিগত কিছু শেয়ার কোরো না।"],["পাল্টা তার ছবি পোস্ট করা",-10,"প্রতিশোধে সমস্যা আরও বাড়ে।","সম্মানজনকভাবে সমাধান চাও।"]]},
+ {q:"{boy} কাজের চাপে কথা রাখতে পারেনি, কিন্তু আগে জানায়নি।",s:"পরিকল্পনা বদলালে যত দ্রুত সম্ভব জানানো ও দায়িত্ব নেওয়া ভালো।",o:[["কোনো ব্যাখ্যা না দিয়ে বিষয়টি এড়িয়ে যাওয়া",-7,"অন্যজন অনিশ্চয়তায় থাকতে পারে।","দেরি হলে আগেই জানাও এবং নতুন পরিকল্পনা করো।"],["দেরির কথা স্বীকার করে নতুন সময় ঠিক করা",8,"তুমি অন্যজনের সময়কে সম্মান করলে।","যোগাযোগে স্বচ্ছতা রাখো।"],["অন্যজনকে অতিরিক্ত প্রত্যাশার জন্য দোষ দেওয়া",-8,"এতে দায়িত্ব এড়িয়ে যাওয়া হয়।","কী সম্ভব তা পরিষ্কার করে বলো।"]]},
+ {q:"{girl} একটি বিষয়ে সাহায্য চেয়েছে, কিন্তু {boy} বুঝতে পারছে না কীভাবে সাহায্য করবে।",s:"সাহায্যের আগে জেনে নাও—শোনা দরকার, নাকি বাস্তব সহায়তা।",o:[["নিজের মতো করে সমাধান চাপিয়ে দেওয়া",-6,"তার প্রয়োজনের সঙ্গে সমাধানটি নাও মিলতে পারে।","কী ধরনের সাহায্য চায় তা জিজ্ঞেস করো।"],["‘তুমি কি শুধু শুনতে চাও, নাকি কোনো সমাধান খুঁজব?’ জিজ্ঞেস করা",9,"তুমি তার প্রয়োজন বুঝতে চেয়েছ।","সহায়তা মানে মনোযোগ দিয়ে পাশে থাকা।"],["সমস্যাটিকে ছোট করে দেখা",-8,"সে একা বা অবহেলিত বোধ করতে পারে।","তার অভিজ্ঞতাকে গুরুত্ব দাও।"]]},
+ {q:"দুজনের একজন সম্পর্কের সব সিদ্ধান্ত একাই নিতে শুরু করেছে।",s:"যে সিদ্ধান্ত দুজনকে প্রভাবিত করে, সেখানে দুজনের মত থাকা দরকার।",o:[["এটাকে স্বাভাবিক বলে মেনে নেওয়া",-7,"একতরফা সিদ্ধান্তে ভারসাম্য নষ্ট হয়।","নিজের মতামত জানানোর জায়গা চাও।"],["কোন সিদ্ধান্তে দুজনের সম্মতি দরকার তা ঠিক করা",9,"তোমরা অংশীদারিত্ব স্পষ্ট করলে।","সিদ্ধান্তে সমান সম্মান রাখো।"],["পাল্টা সব সিদ্ধান্ত একা নেওয়া",-8,"এতে একই সমস্যা উল্টোভাবে তৈরি হয়।","প্রতিযোগিতা নয়, আলোচনা বেছে নাও।"]]},
+ {q:"{boy} লক্ষ্য করল, ঝগড়ার সময় {girl} কথা বলতে ভয় বা অস্বস্তি বোধ করে।",s:"নিরাপদ ও সম্মানজনকভাবে কথা বলার পরিবেশ জরুরি।",o:[["তার নীরবতাকে সম্মতি ধরে নেওয়া",-9,"চুপ থাকা মানেই একমত হওয়া নয়।","চাপ না দিয়ে তার মত জানতে চাও।"],["শান্ত সময়ে কথা বলার সুযোগ দেওয়া এবং বাধা না দেওয়া",9,"তুমি নিরাপদ কথোপকথনের সুযোগ তৈরি করলে।","শোনা ও সম্মান—দুটোই জরুরি।"],["আরও জোরে কথা বলে উত্তর আদায় করা",-10,"চাপ পরিস্থিতিকে আরও কঠিন করে।","বিরতি নাও এবং পরে কথা বলো।"]]},
+ {q:"একজন বারবার অন্যজনের বন্ধু বা পরিবারের সঙ্গে সম্পর্ক নিয়ে নেতিবাচক মন্তব্য করছে।",s:"অস্বস্তি থাকলে নির্দিষ্ট আচরণ নিয়ে কথা বলো, সম্পর্ক নিয়ন্ত্রণ নয়।",o:[["সব বন্ধুদের সঙ্গে যোগাযোগ বন্ধ করতে বলা",-10,"এটি নিয়ন্ত্রণমূলক ও বিচ্ছিন্নতামূলক হতে পারে।","কোন আচরণে অস্বস্তি হচ্ছে তা নির্দিষ্ট করে বলো।"],["নির্দিষ্ট ঘটনা নিয়ে নিজের অনুভূতি জানানো",8,"তুমি অভিযোগ না করে বিষয়টি পরিষ্কার করলে।","মানুষের স্বাধীন সামাজিক সম্পর্ককে সম্মান করো।"],["অন্যজনের পরিবারকে অপমান করা",-9,"এতে দ্বন্দ্ব আরও বাড়ে।","সমস্যার আচরণ নিয়ে কথা বলো, মানুষকে আক্রমণ কোরো না।"]]},
+ {q:"বড় ঝগড়ার পর একজন ক্ষমা চেয়েছে, কিন্তু অন্যজন এখনই স্বাভাবিক হতে পারছে না।",s:"ক্ষমা চাওয়া ও ক্ষমা গ্রহণ—দুটোরই নিজস্ব সময় আছে।",o:[["‘ক্ষমা চেয়েছি, এবার স্বাভাবিক হও’ বলা",-9,"এতে চাপ তৈরি হয়।","সময় ও অনুভূতিকে সম্মান করো।"],["সময় দিতে রাজি হয়ে পরিবর্তন কাজে দেখানো",9,"তুমি তাড়াহুড়ো না করে দায়িত্ব নিলে।","বিশ্বাস ধীরে ধীরে ফেরে।"],["ক্ষমা না করলে সম্পর্ক শেষ—এমন শর্ত দেওয়া",-10,"শর্ত দিয়ে আবেগ নিয়ন্ত্রণ করা ঠিক নয়।","দুজনের সিদ্ধান্তের স্বাধীনতা রাখো।"]]},
+ {q:"{girl} জানাল, সম্পর্কের কিছু নিয়ম তার কাছে একতরফা মনে হচ্ছে।",s:"সীমারেখা ও প্রত্যাশা পারস্পরিক হওয়া উচিত।",o:[["‘আমার নিয়মই মানতে হবে’ বলা",-10,"একতরফা নিয়ম সমান সম্মান নষ্ট করে।","দুজনের প্রয়োজন শুনে নিয়ম ঠিক করো।"],["কোন নিয়ম দুজনের জন্য ন্যায্য তা একসঙ্গে আলোচনা করা",9,"তোমরা পারস্পরিক সম্মতির দিকে এগোলে।","নিয়ম দুজনের ক্ষেত্রেই সমানভাবে প্রযোজ্য হওয়া উচিত।"],["কথা না বলে নিয়ম ভেঙে দেওয়া",-7,"এতে আস্থা আরও কমে।","অসম্মতি থাকলে খোলামেলা বলো।"]]},
+ {q:"একজনের ভুল নিয়ে অন্যজন বন্ধুদের সামনে মজা করছে।",s:"সমস্যা নিয়ে কথা বলা যায়, কাউকে ছোট না করেও।",o:[["হাসির ছলে অপমান চালিয়ে যাওয়া",-8,"বারবার এমন হলে অসম্মান বোধ হতে পারে।","ব্যক্তিগতভাবে কথা বলো।"],["মজা থামিয়ে পরে একান্তে বিষয়টি বলা",8,"তুমি সম্মান বজায় রাখলে।","সমস্যা ও ব্যক্তির মর্যাদা আলাদা রাখো।"],["পাল্টা সবার সামনে অপমান করা",-9,"দ্বন্দ্ব বাড়ে এবং আস্থা কমে।","শান্তভাবে সীমা জানাও।"]]},
+ {q:"{boy} ও {girl} আবার বন্ধুত্ব গড়তে চাইছে, কিন্তু একজন এখনও সম্পর্কের বিষয়ে নিশ্চিত নয়।",s:"নতুন বন্ধন গড়তে দুজনের স্বচ্ছন্দতা ও সম্মতি জরুরি।",o:[["বন্ধুত্বকে দ্রুত সম্পর্কে নিতে চাপ দেওয়া",-9,"তাড়াহুড়ো করলে অস্বস্তি তৈরি হয়।","যে গতিতে দুজন স্বচ্ছন্দ, সে গতিতে এগোও।"],["প্রত্যাশা পরিষ্কার করে ধীরে পরিচয় ও বিশ্বাস গড়া",9,"তোমরা নতুন শুরুতে জায়গা রাখলে।","পুরোনো সম্পর্ক ফিরতেই হবে এমন নয়।"],["অন্যজনের দ্বিধাকে উপহাস করা",-8,"এতে নিরাপত্তা ও সম্মান কমে।","দ্বিধার কারণ শুনো।"]]},
+ {q:"একজনের আচরণে অন্যজন বারবার নিজেকে অপরাধী মনে করছে, যদিও বিষয়টি দুজনেরই।",s:"দায় ভাগাভাগি ও সম্মানজনক আলোচনা জরুরি; সব দোষ একজনের নয়।",o:[["সব দায় অন্যজনের ওপর চাপানো",-9,"এতে ভারসাম্যহীনতা ও অপরাধবোধ তৈরি হতে পারে।","নিজের অংশের দায়িত্বও দেখো।"],["ঘটনাটি নিরপেক্ষভাবে দেখে দুজনের দায়িত্ব আলাদা করা",9,"তোমরা ন্যায্যভাবে বিষয়টি বুঝতে পারলে।","আচরণ নিয়ে কথা বলো, ব্যক্তিকে দোষী বানিও না।"],["নিজের সব অনুভূতি চেপে রাখা",-7,"চাপা কষ্ট পরে বাড়তে পারে।","নিজের প্রয়োজন স্পষ্ট করে বলো।"]]},
+ {q:"{girl} কোনো সিদ্ধান্তে সময় চেয়েছে, কিন্তু {boy} দ্রুত উত্তর চাইছে।",s:"সময় চাওয়া ও নিজের প্রয়োজন জানানো—দুটোর ভারসাম্য রাখো।",o:[["তাৎক্ষণিক উত্তর দিতে বাধ্য করা",-9,"চাপের মধ্যে সিদ্ধান্ত নেওয়া কঠিন।","কত সময় দরকার তা জিজ্ঞেস করো।"],["সম্মত সময়সীমা ঠিক করে অপেক্ষা করা",8,"তুমি তার প্রয়োজন ও নিজের অনিশ্চয়তা দুটোই সামলালে।","স্পষ্ট যোগাযোগ অনিশ্চয়তা কমায়।"],["রাগ করে উত্তর না পাওয়া পর্যন্ত কথা বন্ধ করা",-8,"নীরব শাস্তি সমস্যা বাড়ায়।","নিজের অনুভূতি সরাসরি জানাও।"]]},
+ {q:"একজন সম্পর্কের সমস্যার কথা বিশ্বস্ত কারও সঙ্গে আলোচনা করতে চায়।",s:"সহায়তা চাওয়া যায়, তবে ব্যক্তিগত তথ্য ও গোপনীয়তার সীমা বুঝে।",o:[["কাউকে কোনো সহায়তা নিতে নিষেধ করা",-8,"একজনের একার ওপর সব চাপ পড়ে যেতে পারে।","সম্মান রেখে সহায়তা নেওয়ার সুযোগ দাও।"],["বিশ্বস্ত ও নিরপেক্ষ কারও সঙ্গে প্রয়োজনমতো কথা বলা",8,"সহায়তা নেওয়া কখনো কখনো দৃষ্টিভঙ্গি পরিষ্কার করে।","ব্যক্তিগত তথ্য অপ্রয়োজনে ছড়িও না।"],["সবার কাছে ব্যক্তিগত বিষয় প্রকাশ করা",-9,"গোপনীয়তা নষ্ট হতে পারে।","বিশ্বস্ততা ও প্রয়োজন বিবেচনা করো।"]]},
+ {q:"{boy} বুঝতে পারল, সে নিজের ভুলের জন্য বারবার অজুহাত দিচ্ছে।",s:"অজুহাতের বদলে দায় স্বীকার ও নির্দিষ্ট পরিবর্তন জরুরি।",o:[["পরিস্থিতিকে দায়ী করে একই আচরণ চালানো",-9,"সমস্যার পুনরাবৃত্তি হতে পারে।","নিজের নিয়ন্ত্রণে কী আছে তা ঠিক করো।"],["ভুল স্বীকার করে পরেরবার কী করবে তা নির্দিষ্ট করা",9,"তুমি পরিবর্তনের বাস্তব পরিকল্পনা করলে।","ধারাবাহিক কাজই আস্থা ফেরায়।"],["অন্যজনকে বেশি আশা করার জন্য দোষ দেওয়া",-8,"এতে তার প্রয়োজন অগ্রাহ্য হয়।","প্রত্যাশা নিয়ে খোলামেলা কথা বলো।"]]},
+ {q:"দুজনেই বুঝতে পারছে, সম্পর্কের মধ্যে আনন্দের পাশাপাশি ক্লান্তিও জমেছে।",s:"সম্পর্কের ভালো-মন্দ নিয়ে সৎভাবে কথা বলা এবং প্রয়োজন হলে সহায়তা নেওয়া যায়।",o:[["সমস্যা নেই এমন ভান করা",-7,"ক্লান্তি অমীমাংসিত থেকে যেতে পারে।","কী বদল দরকার তা বলো।"],["কোন বিষয়গুলো ক্লান্ত করছে তা আলাদা করে আলোচনা করা",9,"তোমরা সমস্যাকে বোঝার সুযোগ তৈরি করলে।","প্রয়োজনে বিরতি বা সহায়তার কথা ভাবো।"],["সব দায় একজনের ওপর চাপানো",-9,"দোষারোপ সমাধান কঠিন করে।","দুজনের অভিজ্ঞতা শুনো।"]]},
+ {q:"একটি ভুলের পর {girl} বলল, সে কিছুদিন নিজের মতো থাকতে চায়।",s:"ব্যক্তিগত জায়গা দেওয়া মানে সম্পর্কের প্রতি উদাসীন হওয়া নয়।",o:[["বারবার ফোন ও মেসেজ করা",-9,"এতে তার চাওয়া জায়গা পাওয়া কঠিন হয়।","সম্মত যোগাযোগের সময় ঠিক করো।"],["তার জায়গাকে সম্মান করে নিজের যত্ন ও কাজেও মন দেওয়া",9,"তুমি স্বাধীনতা ও ভারসাম্য রাখলে।","সময় শেষে কথা বলার সুযোগ রাখো।"],["তার সিদ্ধান্তকে শাস্তি হিসেবে ব্যাখ্যা করা",-7,"এতে ভুল বোঝাবুঝি বাড়ে।","কেন সময় দরকার তা শুনো।"]]}
+ );
+ const recent=new Set(lastQuestionSet);
+ const fresh=shuffle(all.filter(x=>!recent.has(x.q))).slice(0,6);
+ const picked=fresh.length===6?fresh:shuffle(all).slice(0,6);
+ lastQuestionSet=picked.map(x=>x.q);
+ return picked.map(x=>({...x,q:x.q.replaceAll("{boy}",currentStory.boy).replaceAll("{girl}",currentStory.girl)}));
+}
+function showTip(html){clearTimeout(tipTimer);tipPaused=false;tipRemaining=5000;const el=$("tip");el.innerHTML=html;el.classList.remove("is-hidden");tipStarted=Date.now();tipTimer=setTimeout(()=>{if(!tipPaused)el.classList.add("is-hidden");},tipRemaining);}
+function pauseTip(){if(tipTimer&&!tipPaused){clearTimeout(tipTimer);tipRemaining=Math.max(0,tipRemaining-(Date.now()-tipStarted));tipPaused=true;}}
+function resumeTip(){if(tipPaused){tipPaused=false;tipStarted=Date.now();tipTimer=setTimeout(()=>$("tip").classList.add("is-hidden"),tipRemaining);}}
+const tipEl=$("tip");tipEl.addEventListener("pointerdown",pauseTip);["pointerup","pointercancel","pointerleave"].forEach(ev=>tipEl.addEventListener(ev,resumeTip));
+function hideFeedback(){clearTimeout(feedbackTimer);feedbackTimer=null;feedbackPaused=false;feedbackRemaining=5000;$("feedback").classList.remove("show");}
+function showFeedback(){clearTimeout(feedbackTimer);feedbackPaused=false;feedbackRemaining=5000;const el=$("feedback");el.classList.add("show");feedbackStarted=Date.now();feedbackTimer=setTimeout(()=>{if(!feedbackPaused)hideFeedback();},feedbackRemaining);}
+function pauseFeedback(){if(feedbackTimer&&!feedbackPaused){clearTimeout(feedbackTimer);feedbackRemaining=Math.max(0,feedbackRemaining-(Date.now()-feedbackStarted));feedbackPaused=true;}}
+function resumeFeedback(){if(feedbackPaused){feedbackPaused=false;if(feedbackRemaining<=0){hideFeedback();return;}feedbackStarted=Date.now();feedbackTimer=setTimeout(hideFeedback,feedbackRemaining);}}
+const feedbackEl=$("feedback");feedbackEl.addEventListener("pointerdown",pauseFeedback);["pointerup","pointercancel","pointerleave"].forEach(ev=>feedbackEl.addEventListener(ev,resumeFeedback));
+function showQuestionPosition(){requestAnimationFrame(()=>{$("question").scrollIntoView({behavior:"smooth",block:"start"});});}
+function setSlide(n){slideIndex=Math.max(0,Math.min(2,n));$("storyTrack").style.transform=`translateX(-${slideIndex*33.333333}%)`;$("dots").querySelectorAll("button").forEach((b,i)=>b.classList.toggle("on",i===slideIndex));}
+let slideIndex=0,touchStartX=0,mouseDown=false;
+function resetSlide(){setSlide(0);}
+$("storySlider").addEventListener("touchstart",e=>{touchStartX=e.changedTouches[0].clientX},{passive:true});
+$("storySlider").addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-touchStartX;if(Math.abs(dx)>35)setSlide(slideIndex+(dx<0?1:-1));},{passive:true});
+$("storySlider").addEventListener("mousedown",e=>{mouseDown=true;touchStartX=e.clientX});
+window.addEventListener("mouseup",e=>{if(!mouseDown)return;mouseDown=false;const dx=e.clientX-touchStartX;if(Math.abs(dx)>45)setSlide(slideIndex+(dx<0?1:-1));});
+function renderStorySlides(){const s=currentStory,p=s.plot;const chapter=phase===0?{k:p.place,t:p.title,p:p.text}:phase===1?{k:"তাদের পরিচয়",t:s.boy+" ও "+s.girl,p:s.boy+" · "+s.boyBio+"\n\n"+s.girl+" · "+s.girlBio}:{k:"তাদের গল্প",t:"বোঝাপড়ার পথে",p:p.middle+"\n\n"+p.end};$("sceneKicker").textContent=chapter.k;$("sceneTitle").textContent=chapter.t;$("sceneText").textContent=chapter.p;$("boyCaption").textContent=s.boy;$("girlCaption").textContent=s.girl;$("boyProfileName").textContent=s.boy;$("girlProfileName").textContent=s.girl;$("boyProfile").textContent=s.boyBio;$("girlProfile").textContent=s.girlBio;$("dots").querySelectorAll("button").forEach((b,i)=>{b.onclick=()=>setSlide(i);b.disabled=false;});resetSlide();}
+function renderStory(){renderStorySlides();$("chapterPill").textContent=phase===0?"গল্প · শুরু":phase===1?"গল্প · পরিচয়":"গল্প · একসাথে";$("stepLabel").textContent="গল্পের পরিচয়";$("stepCount").textContent=bn(phase+1)+" / ৩";$("progress").style.width=((phase+1)/9*100)+"%";showTip("<b>ছোট্ট টিপস:</b> "+(phase===1?"আলাদা পছন্দ ও স্বভাব থাকলেও পারস্পরিক সম্মান জরুরি।":"ভালো সম্পর্ক মানে সবসময় একমত হওয়া নয়; মন দিয়ে একে অপরকে বোঝার চেষ্টা করা।"));$("question").textContent=phase===2?"এবার সিদ্ধান্ত নেওয়ার পালা":"গল্পের পরের অংশ";$("subquestion").textContent=phase===2?"পরের ধাপে ৬টি র‍্যান্ডম পরিস্থিতিতে তোমার সিদ্ধান্ত বেছে নাও।":"উপরের গল্পের স্লাইডগুলোতে আঙুল দিয়ে সোয়াইপ করে দেখতে পারো।";$("options").innerHTML=`<button class="option" id="storyNext"><span class="letter">→</span><span>${phase===2?"পরিস্থিতিগুলো শুরু করো":"পরের পৃষ্ঠা দেখো"}</span></button>`;$("storyNext").onclick=()=>{if(phase<2){phase++;renderStory();}else{phase=3;index=0;renderRound();}};$("feedback").className="feedback";$("feedback").innerHTML="";$("nextBtn").classList.add("hidden");$("backBtn").classList.toggle("hidden",phase===0);$("backBtn").textContent="আগের পৃষ্ঠা";$("backBtn").onclick=()=>{if(phase>0){phase--;renderStory();}};}
+function renderRound(){const r=rounds[index];answered=false;hideFeedback();resetSlide();$("sceneKicker").textContent="আজকের পরিস্থিতি · "+bn(index+1);$("sceneTitle").textContent=["একটু মন দিয়ে শোনা","সময়কে সম্মান করা","সম্মান বজায় রাখা","নিজস্ব জায়গা","ভুল বোঝাবুঝি","মতভেদ"][index%6];$("sceneText").textContent=currentStory.boy+" ও "+currentStory.girl+"-এর সম্পর্কের এই ছোট মুহূর্তে তোমার সিদ্ধান্ত কীভাবে প্রভাব ফেলবে, ভেবে দেখো।";$("chapterPill").textContent="পরিস্থিতি · "+bn(index+1);$("dots").innerHTML=rounds.slice(0,3).map((_,i)=>`<button type="button" class="${Math.floor(index/2)===i?'on':''}" aria-label="পরিস্থিতির ধাপ ${bn(i+1)}" disabled></button>`).join("");$("stepLabel").textContent="সিদ্ধান্তের পর্ব";$("stepCount").textContent=bn(index+1)+" / ৬";$("progress").style.width=((3+index+1)/9*100)+"%";showTip("<b>ছোট্ট টিপস:</b> "+r.s);$("question").textContent=r.q;$("subquestion").textContent="যে উত্তরটি সবচেয়ে সহায়ক মনে হয়, সেটি বেছে নাও।";$("options").innerHTML=r.o.map((o,i)=>`<button class="option" data-choice="${i}"><span class="letter">${"ABC"[i]}</span><span>${o[0]}</span></button>`).join("");document.querySelectorAll("[data-choice]").forEach(b=>b.onclick=()=>choose(+b.dataset.choice));$("feedback").className="feedback";$("feedback").innerHTML="";$("nextBtn").classList.add("hidden");$("backBtn").classList.add("hidden");showQuestionPosition();}
+function choose(i){if(answered)return;answered=true;const o=rounds[index].o[i];score=Math.max(0,Math.min(100,score+o[1]));if(o[1]<0)weakChoices.push({question:rounds[index].q,reason:o[2],better:o[3]});renderScore();document.querySelectorAll("[data-choice]").forEach(b=>b.disabled=true);$("feedback").innerHTML=(o[1]>0?"<strong>✓ ভালো সিদ্ধান্ত!</strong><br>":"<strong>↻ এই উত্তরে একটু ভাবার জায়গা আছে</strong><br>")+o[2]+"<br><br><strong>"+(o[1]>0?"কেন এটি সহায়ক:":"আরও ভালোভাবে কী করা যেত:")+"</strong> "+o[3]+(o[1]>0?"":"<br><br><strong>উদাহরণ:</strong> কথাটি শান্তভাবে বলো, তার অনুভূতি শোনো এবং নিজের প্রয়োজনটিও সম্মানের সঙ্গে জানাও।")+`<button class="feedback-close" type="button" onclick="hideFeedback()">ঠিক আছে</button>`;showFeedback();showTip("<b>ছোট্ট টিপস:</b> "+o[3]);$("nextBtn").textContent=index===rounds.length-1?"ফলাফল দেখো":"পরের পরিস্থিতি →";$("nextBtn").classList.remove("hidden");}
+function finish(){
+ hideFeedback();
+ let headline,summary,levelClass;
+ if(score>=80){headline="যত্ন ও বোঝাপড়ার ভালো ভিত্তি";summary="তোমার বেছে নেওয়া সিদ্ধান্তগুলোতে শোনা, সম্মান ও দায়িত্ব নেওয়ার প্রবণতা দেখা গেছে। এই অভ্যাসগুলো ধরে রাখো।";levelClass="result-good";}
+ else if(score>=60){headline="কিছু জায়গায় আরও যত্ন দরকার";summary="অনেক সিদ্ধান্ত সহায়ক ছিল, তবে কিছু জায়গায় যোগাযোগ, সময় দেওয়া বা সীমারেখা নিয়ে আরও সচেতন হওয়া দরকার।";levelClass="result-warn";}
+ else if(score>=40){headline="সম্পর্কে টানাপোড়েনের ঝুঁকি";summary="কিছু প্রতিক্রিয়া ভুল বোঝাবুঝি ও দূরত্ব বাড়াতে পারে। দোষারোপের বদলে কথা শোনা, স্পষ্টভাবে অনুভূতি জানানো এবং সম্মতিতে সীমারেখা ঠিক করা জরুরি।";levelClass="result-warn";}
+ else {headline="সম্পর্কে গুরুতর চাপের সংকেত";summary="এই রাউন্ডে বেছে নেওয়া কয়েকটি প্রতিক্রিয়া সম্পর্কের মধ্যে আস্থা, সম্মান ও নিরাপত্তাকে দুর্বল করতে পারে। এগুলো বাস্তব সম্পর্কের নিশ্চিত রায় নয়—কোন আচরণগুলো বদলানো দরকার তার একটি ইঙ্গিত।";levelClass="result-low";}
+ const issueList=weakChoices.length?weakChoices.slice(-6).map(x=>`<li><b>${x.question}</b><br>${x.reason}<br><span class="result-good">আরও ভালোভাবে:</span> ${x.better}</li>`).join(""):'<li>এই রাউন্ডে বড় ধরনের নেতিবাচক সিদ্ধান্ত ধরা পড়েনি। ভালো অভ্যাসগুলো বজায় রাখো।</li>';
+ const scoreLine=`চূড়ান্ত পয়েন্ট: ${bn(score)} / ১০০`;
+ $("sceneKicker").textContent="গল্পের শেষে · তোমার ফলাফল";
+ $("sceneTitle").textContent=scoreLine;
+ $("sceneText").textContent=headline+"। "+summary;
+ $("chapterPill").textContent="গল্প · ফলাফল";
+ $("dots").innerHTML="<button class='on' disabled></button><button class='on' disabled></button><button class='on' disabled></button>";
+ $("stepLabel").textContent="তোমার শেখা";$("stepCount").textContent="৬ / ৬";$("progress").style.width="100%";
+ showTip("<b>মনে রাখো:</b> পয়েন্ট কোনো সম্পর্কের চূড়ান্ত বিচার নয়; এটি সিদ্ধান্তগুলো নিয়ে ভাবার একটি উপায়।");
+ $("question").textContent=headline;
+ $("subquestion").textContent=summary;
+ $("options").innerHTML=`<div class="result-details"><h3 class="${levelClass}">যে জায়গাগুলোতে সমস্যা তৈরি হতে পারে</h3><ul>${issueList}</ul></div>`;
+ $("feedback").innerHTML=`<strong>${scoreLine}</strong><br>${summary}<button class="feedback-close" type="button" onclick="hideFeedback()">বন্ধ করো</button>`;
+ showFeedback();
+ $("nextBtn").textContent="আবার খেলো ↻";$("nextBtn").classList.remove("hidden");$("nextBtn").onclick=startIntro;
+ showQuestionPosition();
+}
+function startIntro(){score=68;weakChoices=[];renderScore();currentStory=makeStory();rounds=makeRounds();phase=0;index=0;answered=false;hideFeedback();renderStory();$("nextBtn").classList.add("hidden");window.scrollTo({top:0,behavior:"smooth"});$("nextBtn").onclick=()=>{if(index<rounds.length-1){index++;renderRound();}else finish();};}
+$("nextBtn").onclick=()=>{if(index<rounds.length-1){index++;renderRound();}else finish();};$("backBtn").onclick=()=>{if(index>0){index--;renderRound();}};document.querySelector("[data-start]").onclick=startIntro;renderScore();
+
+</script>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-database-compat.js"></script>
+<script>
+(()=>{
+ const firebaseConfig={apiKey:"AIzaSyBfh-FNG4g_3BZuenpAabNUJz_RlqkxeAY",authDomain:"dujon-123.firebaseapp.com",databaseURL:"https://dujon-123-default-rtdb.firebaseio.com",projectId:"dujon-123",storageBucket:"dujon-123.firebasestorage.app",messagingSenderId:"594474689096",appId:"1:594474689096:web:dc5fa9826e60b073592e7d",measurementId:"G-H4VY7EGGTG"};
+ const el=id=>document.getElementById(id); let db=null,uid=null,roomCode=null,roomRef=null,roomState=null,playerRef=null,host=false,roomUnsubs=[],timerHandle=null,lastRenderedKey="",submitting=false,answerReady=false,revealing=false,serverOffset=0;
+ const setStatus=t=>{el('mpRoomInfo').textContent=t}; const show=(id,on=true)=>el(id).classList.toggle('mp-hidden',!on);
+ function clearListeners(){roomUnsubs.forEach(u=>u());roomUnsubs=[];if(timerHandle)clearInterval(timerHandle);timerHandle=null;}
+ function safeName(){return 'অতিথি'}
+ function genCode(){return String(Math.floor(1000+Math.random()*9000));}
+ function cleanRound(r){return {q:r.q,s:r.s,o:r.o.map(x=>[x[0],x[1],x[2],x[3]])};}
+ async function ensureAuth(){if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);db=firebase.database();const cred=await firebase.auth().signInAnonymously();uid=cred.user.uid;try{const off=await db.ref('.info/serverTimeOffset').once('value');serverOffset=Number(off.val())||0;}catch(e){serverOffset=0;}}
+ function serverNow(){return Date.now()+serverOffset;}
+ function detach(){clearListeners();roomCode=null;roomRef=null;playerRef=null;roomState=null;host=false;submitting=false;answerReady=false;lastRenderedKey='';show('mpLiveCard',false);show('mpHostControls',false);show('mpCard',true);}
+ async function createRoom(){try{showAppPage('multi');await ensureAuth();detach();let code=genCode();roomRef=db.ref('rooms/'+code);let snap=await roomRef.child('state').get();while(snap.exists()){code=genCode();roomRef=db.ref('rooms/'+code);snap=await roomRef.child('state').get();}
+ const story=makeStory();currentStory=story;const gameRounds=makeRounds().map(cleanRound);await roomRef.child('state').set({hostUid:uid,status:'waiting',phase:'waiting',score:68,playerTotals:{},playerOrder:[uid],roundIndex:0,createdAt:firebase.database.ServerValue.TIMESTAMP,story,rounds:gameRounds,deadline:0,repair:false});roomCode=code;host=true;playerRef=roomRef.child('players/'+uid);await playerRef.set({name:safeName(),role:'host',joinedAt:firebase.database.ServerValue.TIMESTAMP,submitted:false});await playerRef.onDisconnect().remove();listenRoom();setStatus('তোমার ৪ সংখ্যার Room Code: '+code+' — অন্যজনকে কোডটি পাঠাও।');el('mpRoomLabel').textContent='ROOM '+code;show('mpHostControls',true);show('mpLiveCard',true);el('mpPlayers').textContent='একজন যুক্ত হয়েছে। দ্বিতীয় খেলোয়াড়ের অপেক্ষায়…';}catch(e){console.error(e);setStatus('রুম তৈরি হয়নি: '+e.message+'। Firebase Rules/Hosting সেটআপ পরীক্ষা করো।');}}
+ async function joinRoom(){try{showAppPage('multi');await ensureAuth();detach();const code=el('mpJoinCode').value.replace(/\D/g,'').slice(0,4);if(code.length!==4){setStatus('৪ সংখ্যার Room Code দাও।');return;}roomCode=code;roomRef=db.ref('rooms/'+code);const st=await roomRef.child('state').get();if(!st.exists()||st.val().status==='finished'){detach();setStatus('এই Room Code পাওয়া যায়নি বা রুম শেষ।');return;}const members=await roomRef.child('players').get();if(members.numChildren()>=2){detach();setStatus('এই রুমে ইতিমধ্যে দুজন আছে।');return;}if(members.hasChild(uid)){detach();setStatus('এই ডিভাইসটি ইতিমধ্যে রুমে আছে।');return;}playerRef=roomRef.child('players/'+uid);await playerRef.set({name:safeName(),role:'guest',joinedAt:firebase.database.ServerValue.TIMESTAMP,submitted:false});await playerRef.onDisconnect().remove();host=false;listenRoom();el('mpRoomLabel').textContent='ROOM '+code;show('mpLiveCard',true);setStatus('রুমে যোগ দিয়েছো। হোস্ট গেম শুরু করলে একসঙ্গে খেলবে।');}catch(e){console.error(e);detach();setStatus('রুমে যোগ দেওয়া যায়নি: '+e.message+'। Rules ঠিক আছে কি না দেখো।');}}
+ function listenRoom(){const stateRef=roomRef.child('state'),playersRef=roomRef.child('players');const a=stateRef.on('value',s=>{if(!s.exists()){setStatus('রুমটি বন্ধ হয়ে গেছে।');detach();return;}roomState=s.val();renderRoomState();});roomUnsubs.push(()=>stateRef.off('value',a));const b=playersRef.on('value',s=>{const ps=s.val()||{};const list=Object.values(ps);el('mpPlayers').textContent=list.map((p,i)=>(i===0?'১. ':'২. ')+p.name+(roomState&&roomState.status==='waiting'?(p.ready?' · প্রস্তুত':' · প্রস্তুত নয়'):(p.submitted?' · উত্তর জমা':' · অপেক্ষায়'))).join('  |  ');const bothReady=list.length===2&&list.every(p=>p.ready===true);show('mpReady',!!playerRef&&roomState&&roomState.status==='waiting'&&!(ps[uid]&&ps[uid].ready));show('mpStart',host&&roomState&&roomState.status==='waiting'&&bothReady);if(host&&roomState&&roomState.phase==='answering'&&list.length===2&&list.every(p=>p.submittedRound===roundToken(roomState)))revealAndScore();if(list.length<2&&roomState&&roomState.status==='playing')el('mpLiveStatus').textContent='অন্য খেলোয়াড়ের সংযোগ বিচ্ছিন্ন। ফিরে আসার অপেক্ষা…';if(roomState&&roomState.status==='waiting')el('mpLiveStatus').textContent=bothReady?'দুজনই প্রস্তুত। এখন হোস্ট “গেম শুরু” চাপবে।':'দুজন খেলোয়াড় যুক্ত হয়ে “আমি প্রস্তুত” চাপো।';});roomUnsubs.push(()=>playersRef.off('value',b));}
+ function roundToken(st){return String(st.roundIndex||0)+':'+(st.repair?'repair':'normal');}
+ function renderLiveScores(){
+  if(!roomState)return;
+  const totals=roomState.playerTotals||{}, ids=roomState.playerOrder||[];
+  const t1=ids[0]?Number(totals[ids[0]]||0):0, t2=ids[1]?Number(totals[ids[1]]||0):0;
+  el('mpP1Total').textContent=(t1>0?'+':'')+bn(t1);
+  el('mpP2Total').textContent=(t2>0?'+':'')+bn(t2);
+  const d=roomState.result;
+  el('mpRoundDelta').textContent=d?('P1 '+(Number(d.p1Delta)>0?'+':'')+bn(Number(d.p1Delta)||0)+' / P2 '+(Number(d.p2Delta)>0?'+':'')+bn(Number(d.p2Delta)||0)):'—';
+  el('mpLiveScore').textContent=bn(roomState.score||0)+' / ১০০';
+ }
+ function renderMultiplayerQuestion(){
+  const r=roomState.repair?{q:'দুজনের মধ্যে দূরত্ব তৈরি হয়েছে। এখন কোন পদক্ষেপটি সম্পর্ক মেরামতে সবচেয়ে সহায়ক?',s:'সমাধান চাপিয়ে নয়—দুজনের সম্মতি ও অংশগ্রহণে এগোও।',o:[['একজনের কথা না শুনেই আগের মতো চলতে থাকা',-2,'কষ্টের বিষয় অমীমাংসিত থেকে যেতে পারে।','আগে কী কষ্ট দিয়েছে তা শুনে নেওয়া দরকার।'],['শান্তভাবে কথা বলে দুজনের প্রয়োজন ও সীমারেখা বোঝা',8,'দুজনই কথা বলার ও শোনার সুযোগ পেলে।','ছোট একটি বাস্তবসম্মত পদক্ষেপ ঠিক করো।'],['সময় নিয়ে পরে কথা বলার সম্মত সময় ঠিক করা',6,'দুজন প্রস্তুত হওয়ার সময় পেলে।','কথা এড়িয়ে নয়, নির্দিষ্ট সময়ে ফিরে এসো.']]}:rounds[index];
+  if(!r)return;if(roomState.repair)rounds[index]=r;show('mpRoundPanel',true);show('mpRoundResult',false);el('mpRoundKicker').textContent=(roomState.repair?'বিশেষ Repair Round':'পরিস্থিতি '+bn(index+1)+' / '+bn(rounds.length));el('mpRoundQuestion').textContent=r.q;el('mpRoundSub').textContent=r.s+' — যে উত্তরটি সবচেয়ে সহায়ক মনে হয়, সেটি বেছে নাও।';el('mpRoundOptions').innerHTML=r.o.map((o,i)=>'<button type="button" class="mp-round-option" data-mp-choice="'+i+'" '+(!answerReady?'disabled':'')+'><span class="letter">'+('ABC'[i])+'</span><span>'+o[0]+'</span></button>').join('');el('mpRoundOptions').querySelectorAll('[data-mp-choice]').forEach(b=>b.addEventListener('click',()=>submitAnswer(Number(b.dataset.mpChoice))));
+ }
+ function renderMultiplayerResult(){
+  show('mpRoundPanel',true);show('mpRoundOptions',true);show('mpRoundResult',true);el('mpRoundOptions').innerHTML='';
+  const ans=roomState.result||{}, sign=n=>(Number(n)>0?'+':'')+bn(Number(n)||0);
+  el('mpRoundKicker').textContent='রাউন্ডের ফলাফল';
+  el('mpRoundQuestion').textContent=roomState.repair?'Repair Round-এর ফল':'দুজনের সিদ্ধান্তের ফল';
+  el('mpRoundSub').textContent='Shared Relationship Score: '+bn(roomState.score||0)+' / ১০০';
+  el('mpRoundResult').innerHTML='<strong>উত্তর প্রকাশিত</strong><br>'+
+   'Player 1: '+(ans.p1Label||'সময় শেষ')+' · '+sign(ans.p1Delta)+' পয়েন্ট (মোট '+sign(ans.p1Total)+')<br>'+
+   'Player 2: '+(ans.p2Label||'সময় শেষ')+' · '+sign(ans.p2Delta)+' পয়েন্ট (মোট '+sign(ans.p2Total)+')<br>'+
+   '<strong>এই রাউন্ডে Shared Score: '+sign(roomState.lastDelta)+' · এখন '+bn(roomState.score||0)+'/১০০</strong><br>'+
+   '<small>৩ সেকেন্ড পর পরের পরিস্থিতি নিজে থেকেই শুরু হবে।</small>';
+ }
+ function renderRoomState(){if(!roomState)return;renderLiveScores();show('mpHostControls',host&&roomState.status==='waiting');show('mpStart',false);show('mpBeginQuestions',host&&roomState.phase==='story');show('mpNext',false);show('mpRepairContinue',false);if(roomState.status==='waiting'){show('mpRoundPanel',false);el('mpLiveStatus').textContent='দুজন রুমে যুক্ত হলে হোস্ট গেম শুরু করতে পারবে।';return;}if(roomState.status==='playing'){const key=roomState.roundIndex+':'+roomState.phase+':'+!!roomState.repair;if(key!==lastRenderedKey){lastRenderedKey=key;rounds=roomState.rounds.map(r=>r);currentStory=roomState.story;score=roomState.score;index=roomState.roundIndex;answered=false;weakChoices=[];if(roomState.phase==='story'){show('mpRoundPanel',false);phase=0;renderStory();const sb=$('storyNext');if(sb)sb.onclick=()=>{if(phase<2){phase++;renderStory();const nb=$('storyNext');if(nb)nb.onclick=sb.onclick;}else{el('mpLiveStatus').textContent=host?'গল্প দেখা শেষ। এবার পরিস্থিতি শুরু করো।':'গল্প দেখা শেষ। হোস্টের অপেক্ষা করো।';}};el('mpLiveStatus').textContent='গল্পের স্লাইডগুলো দেখে নাও।';}else if(roomState.phase==='answering'){answerReady=false;submitting=false;const activeToken=roundToken(roomState);renderMultiplayerQuestion();el('mpLiveStatus').textContent='প্রশ্ন লোড হচ্ছে…';if(playerRef){Promise.all([playerRef.update({submitted:false,submittedRound:null}),roomRef.child('answers/'+uid).remove()]).then(()=>{if(roomState&&roomState.phase==='answering'&&roundToken(roomState)===activeToken){answerReady=true;renderMultiplayerQuestion();el('mpLiveStatus').textContent=roomState.repair?'বিশেষ Repair Round · দুজনের উত্তর দাও':'একই সময়ে উত্তর দাও — ১৫ সেকেন্ড';}}).catch(e=>{console.error(e);el('mpLiveStatus').textContent='প্রশ্ন শুরু হয়েছে, কিন্তু আগের উত্তর রিসেট হয়নি: '+e.message;});}else{el('mpLiveStatus').textContent='রুম সংযোগ পাওয়া যায়নি। আবার যোগ দাও।';}}else if(roomState.phase==='revealed'){renderMultiplayerResult();if(roomState.repair)renderRepairResult();else renderNormalResult();}}
+ if(roomState.phase==='answering')startSyncedTimer(roomState.deadline);else if(timerHandle){clearInterval(timerHandle);timerHandle=null;el('mpTimer').textContent='✓';}}
+ if(roomState.status==='finished'){show('mpRoundPanel',true);show('mpRoundOptions',false);show('mpRoundResult',true);el('mpRoundKicker').textContent='গল্পের শেষে';el('mpRoundQuestion').textContent='চূড়ান্ত Shared Score';el('mpRoundSub').textContent=bn(roomState.score||0)+' / ১০০';el('mpRoundResult').textContent='গেম শেষ। দুজনের সিদ্ধান্তের অভিজ্ঞতা নিয়ে কথা বলো।';score=roomState.score;renderScore();el('mpLiveStatus').textContent='গল্প শেষ! Shared Score: '+bn(roomState.score)+'/১০০';$('sceneKicker').textContent='গল্পের শেষে';$('sceneTitle').textContent='চূড়ান্ত পয়েন্ট: '+bn(roomState.score)+' / ১০০';$('sceneText').textContent=roomState.score>=80?'দুজনের সিদ্ধান্তে যত্ন, সম্মান ও বোঝাপড়ার ভালো ভিত্তি দেখা গেছে।':roomState.score>=50?'কিছু জায়গায় আরও মনোযোগ ও খোলামেলা কথা বলা দরকার।':'কিছু সিদ্ধান্তে দূরত্ব বেড়েছে। ভুলগুলো চিহ্নিত করে নতুনভাবে কথা বলা ও সম্মতিতে সমাধান খোঁজার সুযোগ আছে।';$('question').textContent='দুজনের সম্মিলিত ফলাফল';$('subquestion').textContent='এই স্কোর কোনো সম্পর্কের চূড়ান্ত বিচার নয়; এটি একসঙ্গে সিদ্ধান্ত নেওয়ার অভিজ্ঞতা।';$('options').innerHTML='';$('feedback').classList.remove('show');show('mpBeginQuestions',false);show('mpNext',false);show('mpRepairContinue',false);}}
+ function startSyncedTimer(deadline){if(timerHandle)clearInterval(timerHandle);const tick=()=>{const left=Math.max(0,Math.ceil((deadline-serverNow())/1000));el('mpTimer').textContent=bn(left)+' সেকেন্ড';if(left<=0){clearInterval(timerHandle);timerHandle=null;if(host)revealAndScore();else el('mpLiveStatus').textContent='সময় শেষ — ফলাফল প্রকাশের অপেক্ষা…';}};tick();timerHandle=setInterval(tick,250);}
+ async function startGame(){try{if(!host||!roomRef){el('mpLiveStatus').textContent='রুম তৈরি করা খেলোয়াড়ই গেম শুরু করতে পারবে।';return;}const ps=await roomRef.child('players').get();const list=Object.values(ps.val()||{});if(list.length!==2||!list.every(p=>p.ready===true)){el('mpLiveStatus').textContent='দুজনকেই আগে “আমি প্রস্তুত” চাপতে হবে।';return;}await roomRef.child('state').update({status:'playing',phase:'story',roundIndex:0,score:68,playerTotals:{},playerOrder:[uid],deadline:0,repair:false});revealing=false;}catch(e){console.error(e);el('mpLiveStatus').textContent='গেম শুরু হয়নি: '+e.message;}}
+ async function beginQuestions(){try{if(!host||!roomRef){el('mpLiveStatus').textContent='শুধু রুম তৈরি করা খেলোয়াড় পরিস্থিতি শুরু করতে পারবে।';return;}const latest=await roomRef.child('state').get();if(!latest.exists()||latest.val().phase!=='story'){el('mpLiveStatus').textContent='গল্পের ধাপটি আর সক্রিয় নেই। রুমটি রিফ্রেশ করে দেখো।';return;}const ps=await roomRef.child('players').get();if(ps.numChildren()!==2){el('mpLiveStatus').textContent='দুজন খেলোয়াড় সংযুক্ত না থাকলে প্রশ্ন শুরু করা যাবে না।';return;}const members=ps.val()||{};if(!members[uid]){el('mpLiveStatus').textContent='তোমার প্লেয়ার সংযোগ পাওয়া যায়নি। আবার রুমে যোগ দাও।';return;}await roomRef.child('state').update({phase:'answering',roundIndex:0,repair:false,deadline:serverNow()+15000});el('mpLiveStatus').textContent='প্রথম পরিস্থিতি শুরু হচ্ছে…';}catch(e){console.error(e);el('mpLiveStatus').textContent='পরিস্থিতি শুরু হয়নি: '+(e&&e.message?e.message:'অজানা সমস্যা')+'. Firebase Rules ও ইন্টারনেট সংযোগ পরীক্ষা করো।';}}
+ function renderRepairQuestion(){const q={q:'দুজনের মধ্যে দূরত্ব তৈরি হয়েছে। এখন কোন পদক্ষেপটি সম্পর্ক মেরামতে সবচেয়ে সহায়ক?',s:'সমাধান চাপিয়ে নয়—দুজনের সম্মতি ও অংশগ্রহণে এগোও।',o:[['একজনের কথা না শুনেই আগের মতো চলতে থাকা',-2,'কষ্টের বিষয় অমীমাংসিত থেকে যেতে পারে।','আগে কী কষ্ট দিয়েছে তা শুনে নেওয়া দরকার।'],['শান্তভাবে কথা বলে দুজনের প্রয়োজন ও সীমারেখা বোঝা',8,'দুজনই কথা বলার ও শোনার সুযোগ পেলে।','ছোট একটি বাস্তবসম্মত পদক্ষেপ ঠিক করো।'],['সময় নিয়ে পরে কথা বলার সম্মত সময় ঠিক করা',6,'দুজন প্রস্তুত হওয়ার সময় পেলে।','কথা এড়িয়ে নয়, নির্দিষ্ট সময়ে ফিরে এসো।']]};rounds[index]=q;renderRound();}
+ function renderNormalResult(){const ans=roomState.result||{};const delta=roomState.lastDelta||0;score=roomState.score;renderScore();document.querySelectorAll('[data-choice]').forEach(b=>b.disabled=true);$('question').textContent='দুজনের সিদ্ধান্তের ফল';$('subquestion').textContent='এই রাউন্ডে Shared Score '+(delta>=0?'বেড়েছে ':'কমেছে ')+bn(Math.abs(delta))+' পয়েন্ট।';$('feedback').innerHTML='<strong>একসাথে বেছে নেওয়া উত্তর প্রকাশিত</strong><br>রাফি/Player 1: '+(ans.p1Label||'সময় শেষ')+'<br>Player 2: '+(ans.p2Label||'সময় শেষ')+'<br>এখন Shared Score: '+bn(score)+'/১০০'+(score<50?'<br><strong>৫০-এর নিচে — Special Repair Round শুরু হবে।</strong>':'');$('feedback').classList.add('show');el('mpLiveStatus').textContent=score<50?'Special Repair Round প্রস্তুত।':'উত্তর প্রকাশিত। হোস্ট পরের পরিস্থিতি শুরু করবে।';}
+ function renderRepairResult(){score=roomState.score;renderScore();$('question').textContent='Repair Round-এর ফল';$('subquestion').textContent='দুজনের সম্মিলিত চেষ্টায় Shared Score আপডেট হয়েছে।';$('feedback').innerHTML='<strong>Repair Round সম্পন্ন</strong><br>Shared Score: '+bn(score)+'/১০০<br>দুজনের সম্মতিতে ছোট, বাস্তবসম্মত পরিবর্তনই সবচেয়ে কার্যকর।';$('feedback').classList.add('show');}
+ async function submitAnswer(choice){if(submitting||!answerReady||!roomState||roomState.phase!=='answering')return;submitting=true;document.querySelectorAll('[data-choice],[data-mp-choice]').forEach(b=>b.disabled=true);const r=roomState.repair?rounds[index]:rounds[index];const opt=r.o[choice];try{const token=roundToken(roomState);await roomRef.child('answers/'+uid).set({roundToken:token,choice,delta:opt[1],label:opt[0],reason:opt[2],better:opt[3],at:firebase.database.ServerValue.TIMESTAMP});await playerRef.update({submitted:true,submittedRound:token});answerReady=false;el('mpLiveStatus').textContent='তোমার উত্তর জমা হয়েছে। অন্যজনের উত্তরের অপেক্ষা…';}catch(e){submitting=false;el('mpLiveStatus').textContent='উত্তর জমা হয়নি: '+e.message;}}
+ async function revealAndScore(){
+  if(revealing||!host||!roomState||roomState.phase!=='answering')return;
+  revealing=true;
+  try{
+   const ps=await roomRef.child('players').get();
+   if(ps.numChildren()<2){revealing=false;return;}
+   const entries=Object.entries(ps.val()||{}).sort((a,b)=>(a[1].role==='host'?-1:1)-(b[1].role==='host'?-1:1));
+   const pids=entries.map(x=>x[0]), pnames=entries.map(x=>x[1].name||'অতিথি');
+   const av={},token=roundToken(roomState);
+   for(const id of pids){const snap=await roomRef.child('answers/'+id).get();if(snap.exists()&&snap.val().roundToken===token)av[id]=snap.val();}
+   if(!pids.every(id=>av[id])&&serverNow()<roomState.deadline){revealing=false;return;}
+   const a1=av[pids[0]],a2=av[pids[1]],d1=a1?(Number(a1.delta)||0):0,d2=a2?(Number(a2.delta)||0):0;
+   const delta=Math.round((d1+d2)/2),newScore=Math.max(0,Math.min(100,(roomState.score||68)+delta));
+   const totals=Object.assign({},roomState.playerTotals||{});
+   totals[pids[0]]=(Number(totals[pids[0]])||0)+d1;totals[pids[1]]=(Number(totals[pids[1]])||0)+d2;
+   const result={p1Label:a1?a1.label:'সময় শেষ',p2Label:a2?a2.label:'সময় শেষ',p1Delta:d1,p2Delta:d2,p1Total:totals[pids[0]],p2Total:totals[pids[1]],p1Name:pnames[0],p2Name:pnames[1]};
+   await roomRef.child('state').update({phase:'revealed',score:newScore,lastDelta:delta,result,playerTotals:totals,playerOrder:pids,repair:!!roomState.repair,deadline:0});
+   revealing=false;
+   const tokenAfter=token;
+   setTimeout(()=>{if(host&&roomState&&roomState.phase==='revealed'&&roundToken(roomState)===tokenAfter)nextRound(false).catch(e=>{console.error(e);el('mpLiveStatus').textContent='পরের প্রশ্ন শুরু হয়নি: '+e.message;});},3000);
+  }catch(e){console.error(e);revealing=false;el('mpLiveStatus').textContent='স্কোর আপডেট হয়নি: '+e.message;}
+ }
+ async function nextRound(repairDone=false){if(!host||!roomState)return;const newIndex=roomState.roundIndex+(roomState.repair?0:1);const scoreNow=roomState.score;if(!roomState.repair&&scoreNow<50){await roomRef.child('state').update({repair:true,phase:'answering',deadline:serverNow()+15000,roundIndex:newIndex,result:null,lastDelta:0});return;}if(roomState.repair){if(newIndex>=roomState.rounds.length){await roomRef.child('state').update({status:'finished',phase:'finished',repair:false});return;}await roomRef.child('state').update({repair:false,phase:'answering',deadline:serverNow()+15000,roundIndex:newIndex,result:null,lastDelta:0});return;}if(newIndex>=roomState.rounds.length){await roomRef.child('state').update({status:'finished',phase:'finished'});return;}await roomRef.child('state').update({phase:'answering',roundIndex:newIndex,deadline:serverNow()+15000,repair:false,result:null,lastDelta:0});}
+ async function leaveRoom(){try{if(playerRef)await playerRef.remove();}catch(e){}detach();setStatus('রুম ছেড়েছো। Single Player গেম আগের মতো চালু আছে।');}
+ el('mpJoinCode').addEventListener('input',()=>{el('mpJoinCode').value=el('mpJoinCode').value.replace(/\D/g,'').slice(0,4);});
+ el('mpCreate').addEventListener('click',createRoom);el('mpJoin').addEventListener('click',joinRoom);el('mpReady').addEventListener('click',async()=>{try{if(playerRef){await playerRef.update({ready:true});el('mpLiveStatus').textContent='তুমি প্রস্তুত। অন্যজনের অপেক্ষা করো…';}}catch(e){el('mpLiveStatus').textContent='প্রস্তুতি সেভ হয়নি: '+e.message;}});el('mpStart').addEventListener('click',startGame);el('mpBeginQuestions').addEventListener('click',beginQuestions);el('mpLeave').addEventListener('click',leaveRoom);el('mpNext').addEventListener('click',()=>nextRound(false));el('mpRepairContinue').addEventListener('click',()=>nextRound(true));
+ // Hook the existing choice handler only while in a live room; keep original single-player behavior unchanged.
+ const originalChoose=window.choose; window.choose=function(i){if(roomCode&&roomState&&roomState.phase==='answering'){submitAnswer(i);return;}return originalChoose(i);};
+ // When the guest has joined, the host sees the second player and can start. Keep Firebase initialization lazy.
+ window.addEventListener('beforeunload',()=>{clearListeners();});
+})();
+</script>
+
+</body></html>
